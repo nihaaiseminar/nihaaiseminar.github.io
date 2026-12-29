@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NIHAAI Seminar Series: New Ideas in Harmonic Analysis and AI</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2247.0%22 fill=%22%23fbf8f1%22 stroke=%22%230f625d%22 stroke-width=%226%22/%3E%3Cpath d=%22M22.00 30.613L22.50 30.587L23.00 30.566L23.50 30.553L24.00 30.551L24.50 30.561L25.00 30.586L25.50 30.629L26.00 30.693L26.50 30.781L27.00 30.894L27.50 31.037L28.00 31.210L28.50 31.415L29.00 31.653L29.50 31.924L30.00 32.228L30.50 32.563L31.00 32.926L31.50 33.314L32.00 33.722L32.50 34.143L33.00 34.569L33.50 34.993L34.00 35.405L34.50 35.794L35.00 36.150L35.50 36.459L36.00 36.711L36.50 36.894L37.00 36.995L37.50 37.005L38.00 36.914L38.50 36.713L39.00 36.397L39.50 35.960L40.00 35.402L40.50 34.723L41.00 33.926L41.50 33.018L42.00 32.008L42.50 30.910L43.00 29.736L43.50 28.506L44.00 27.238L44.50 25.954L45.00 24.676L45.50 23.428L46.00 22.232L46.50 21.113L47.00 20.092L47.50 19.189L48.00 18.423L48.50 17.811L49.00 17.363L49.50 17.091L50.00 17.000L50.50 17.091L51.00 17.363L51.50 17.811L52.00 18.423L52.50 19.189L53.00 20.092L53.50 21.113L54.00 22.232L54.50 23.428L55.00 24.676L55.50 25.954L56.00 27.238L56.50 28.506L57.00 29.736L57.50 30.910L58.00 32.008L58.50 33.018L59.00 33.926L59.50 34.723L60.00 35.402L60.50 35.960L61.00 36.397L61.50 36.713L62.00 36.914L62.50 37.005L63.00 36.995L63.50 36.894L64.00 36.711L64.50 36.459L65.00 36.150L65.50 35.794L66.00 35.405L66.50 34.993L67.00 34.569L67.50 34.143L68.00 33.722L68.50 33.314L69.00 32.926L69.50 32.563L70.00 32.228L70.50 31.924L71.00 31.653L71.50 31.415L72.00 31.210L72.50 31.037L73.00 30.894L73.50 30.781L74.00 30.693L74.50 30.629L75.00 30.586L75.50 30.561L76.00 30.551L76.50 30.553L77.00 30.566L77.50 30.587L78.00 30.613%22 fill=%22none%22 stroke=%22%23b08a4a%22 stroke-width=%226.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath transform=%22translate(1.500 3)%22 d=%22M34 45H81V53C70 53 62 57 61 63C61 68 66 70 71 72V79H33V72C38 70 43 68 43 63C42 58 37 57 33 56.500C25 56 18 53 15 48H34Z%22 fill=%22%230f625d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+<style>
+:root{--ink:#17212b;--muted:#536370;--navy:#1c2b38;--accent:#0f6f68;--blue:#1d5c96;--line:#d5e0e2;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:linear-gradient(180deg,#f8fafa,#f0f3f3);color:var(--ink);font:400 1rem/1.7 var(--sans);letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08}
+em{color:var(--accent)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.container{width:min(1120px,calc(100% - 64px));margin:0 auto}
+.demo{background:var(--navy);color:#fff;font-size:.85rem;padding:7px 0}
+header{border-bottom:1px solid #f1e3d0;background:#fff6eb;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.bar{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand b{display:block;font-size:1.35rem;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:.8rem;line-height:1.5}
+nav{display:flex;gap:2px;padding:4px 8px;border-radius:999px;background:#f0f3f5}
+nav a{padding:8px 13px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+nav a:hover{background:#fff;color:var(--accent)}
+.box{background:#fff;border:1px solid #d8e7e4;border-left:3px solid var(--accent);border-radius:18px;box-shadow:0 12px 30px rgba(17,43,58,.06)}
+.hero{margin-top:56px;padding:34px;display:grid;grid-template-columns:1fr 330px;gap:48px;background:linear-gradient(160deg,#fff 45%,#eaf5f3);box-shadow:0 24px 45px rgba(17,43,58,.07)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{padding:4px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(4rem,10vw,7rem);letter-spacing:-.02em;margin-top:30px;line-height:1}
+.hero .full{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:clamp(1.6rem,3.4vw,2.35rem);line-height:1.2;margin-top:8px;text-wrap:balance}
+.lead{margin-top:28px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:#fff;font-size:1.08rem;max-width:33em;box-shadow:0 2px 6px rgba(17,43,58,.06)}
+.lead b{color:var(--accent)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid #b9d3cf;border-left:3px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);font:600 .9rem/1.4 var(--sans);cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(17,43,58,.1)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.nextc{padding:20px;display:flex;flex-direction:column;background:linear-gradient(160deg,#fff 40%,#eaf5f3)}
+.ph{display:block;width:100%;border-radius:10px;background:#e1f1ee}
+.nextc .ph{aspect-ratio:4/3}
+.pill{align-self:flex-start;display:inline-block;margin-top:16px;padding:4px 14px;border:1px solid #f0cda9;border-radius:999px;background:#fff1e4;color:#b8460f;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.nextc h2{font-size:1.5rem;line-height:1.18;margin:10px 0 6px;text-wrap:balance}
+.mut{color:var(--muted);font-size:.93rem}
+.meta{margin-top:auto;padding-top:12px}
+.meta p{display:flex;align-items:center;gap:9px;margin-top:6px;font-size:.93rem;font-weight:600;color:var(--accent)}
+.intro{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;align-items:center}
+.intro .lede{background:none!important;border:0!important;padding:0;color:var(--muted);font-weight:400}
+.lec{padding:4px 14px;border-radius:999px;background:#fff1e4;border:1px solid #f0cda9;color:#b8460f;font-size:.85rem;font-weight:700}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px;margin-top:22px}
+.under p{max-width:33em;color:var(--muted)}.under p b{color:var(--accent)}.under .acts{margin-top:0}
+.talk .btns{display:flex;flex-wrap:wrap;gap:0 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+.c1{--c:#6a4c9c;--t:#efe9f7}.c2{--c:#1d5c96;--t:#e4eef8}.c3{--c:#b8460f;--t:#fff1e4}.c4{--c:#0f6f68;--t:#e1f1ee}
+.tile{display:flex;align-items:center;gap:13px;padding:13px 16px;background:var(--t);border-left:3px solid var(--c);border-radius:4px}
+.ico{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--t);color:var(--c)}
+.tile .ico{background:#fff}
+.tile p{line-height:1.3}.tile p span{display:block;color:var(--muted);font-size:.82rem}
+.tile b{color:var(--c);font-size:1.02rem}
+.band{margin-top:64px;padding:72px 0}
+.band.tint{background:linear-gradient(180deg,#eaf2f1,#e6efee);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band:not(.tint){margin-top:0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;align-items:end;padding:0 34px 30px;background:linear-gradient(160deg,#fff 55%,#f1f8f7);border:1px solid #d8e7e4;border-left:3px solid var(--accent);border-radius:18px;box-shadow:0 12px 30px rgba(17,43,58,.06)}
+.kick{grid-column:1/-1;margin:0 -34px;padding:17px 34px 15px;border-bottom:1px solid #e6e9eb;color:var(--accent);font-size:1.05rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.2}
+.intro h2{font-size:clamp(2.2rem,4.4vw,3.3rem);letter-spacing:-.02em}
+.lede{padding:16px 22px;border:1px solid rgba(15,111,104,.28);border-left:3px solid var(--accent);border-radius:14px;background:#fff;color:var(--accent);font-weight:500;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+.wide{grid-column:1/-1}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e9eb;border-left:3px solid var(--accent);border-radius:6px;box-shadow:0 2px 8px rgba(17,43,58,.08);overflow:hidden}
+.ct{display:flex;align-items:center;gap:10px;padding:15px 22px;border-bottom:1px solid #e6e9eb;color:var(--accent);font:700 1.05rem/1.2 var(--sans);letter-spacing:.02em;text-transform:uppercase}
+.pad{padding:20px 24px}.pad p+p{margin-top:12px}
+.rows div{display:grid;grid-template-columns:116px 1fr;gap:16px;padding:12px 24px;border-top:1px dashed var(--line)}
+.rows div:first-child{border-top:0}
+dt{font-weight:700}.rows dd{color:var(--muted)}
+.talks{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:32px}
+.talk .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.talk .ph{border-radius:0;aspect-ratio:16/9}
+.talk .no{color:var(--c);font-weight:700;letter-spacing:.03em}
+.talk{border-left-color:var(--c)}.talk .ph{background:var(--t)}
+.talk h3{font:400 1.45rem/1.2 var(--serif);margin:4px 0 10px;text-wrap:balance}
+.talk time{display:block;margin-top:auto;padding-top:14px;font-weight:600;font-size:.93rem}
+.talk .btn{align-self:flex-start;margin-top:12px}
+details{margin:10px 0 0}summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:.93rem}details p{color:var(--muted);font-size:.93rem}
+.prog{margin-top:20px;background:#fff;border:1px solid #d8e7e4;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(17,43,58,.06)}
+.row{display:flex;align-items:center;gap:26px;padding:20px 26px}.row+.row{border-top:1px solid #e3ebea}
+.row time{flex:none;width:168px;display:flex;align-items:center;gap:12px;color:var(--c);line-height:1.35;font-size:.93rem;font-weight:600}.row time b{font:400 2.7rem/1 var(--serif);min-width:50px}
+.mini{flex:none;width:84px;height:92px;border-radius:10px;overflow:hidden;background:var(--t);color:var(--c);display:grid;align-items:end}.mini img{width:100%;height:100%;object-fit:cover}
+.what{flex:1;min-width:0}.row .top{justify-content:flex-start}.row .no{color:var(--c);font-weight:700;font-size:.93rem}
+.row h3{font:400 1.5rem/1.2 var(--serif);margin:4px 0;text-wrap:balance}.tba{padding-top:13px;padding-bottom:13px}.tba h3{font:500 1.05rem/1.4 var(--sans);color:var(--muted)}
+.btns{flex:none;display:flex;flex-wrap:wrap;gap:8px;max-width:300px;justify-content:flex-end}.row .links{gap:8px}
+.row.ask{background:#e1f1ee}.prog .none{margin:0;border:0;border-radius:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+.st{padding:2px 11px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--sb);color:var(--sc)}
+.upcoming{--sb:#e4eef8;--sc:#1d5c96}.live{--sb:#b02a5b;--sc:#fff}.completed{--sb:#e1f1ee;--sc:#0f6f68}.postponed{--sb:#fff1e4;--sc:#b8460f}
+.links{display:flex;flex-wrap:wrap;gap:0 10px}.talk .links .btn{padding:9px 14px}
+.date{display:flex;align-items:center;line-height:1.35;gap:12px;padding:16px 20px;background:var(--t);color:var(--c)}
+.date b{font:400 2.6rem/1 var(--serif)}.date span{font-weight:700}
+.talk .photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.nextc .date{border-radius:10px;padding:26px 22px}.nextc .date b{font-size:4rem}
+.cta{padding:22px 24px;justify-content:center;align-items:flex-start;gap:6px;background:#e1f1ee}
+.cta h3{font:400 1.45rem/1.2 var(--serif)}.cta .btn{margin-top:10px}
+[data-theme=dark] .card.cta{background:#17302f}
+@media(max-width:960px){.cta{grid-column:auto!important}}
+.none{grid-column:1/-1;padding:22px 24px;border:1px dashed #b9d3cf;border-radius:8px;background:#fff;color:var(--muted)}
+.conf dd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}.conf a{color:var(--blue);font-weight:600}.conf a:hover{text-decoration:underline}
+.people{display:grid;grid-template-columns:repeat(3,1fr)}
+.people div{display:flex;gap:14px;padding:20px 22px;line-height:1.45}
+.people div+div{border-left:1px dashed var(--line)}
+.people b,.people p span{display:block}.people p span{color:var(--muted);font-size:.92rem}
+footer{background:var(--navy);color:#fff;padding:64px 0 28px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+footer h2{font-size:clamp(2.2rem,4.4vw,3.3rem)}footer h2 em{color:#74d3c6}
+footer .say{color:#c3d0d8;margin-top:14px;max-width:32em}
+form{padding:24px;border:1px solid rgba(116,211,198,.3);border-left:3px solid #74d3c6;border-radius:14px;background:rgba(255,255,255,.05)}
+label{display:block;font-weight:600;font-size:.93rem;margin-bottom:14px}
+input{display:block;width:100%;margin-top:5px;padding:10px 14px;border:1px solid #8fa3af;border-radius:8px;background:#fff;color:var(--ink);font:400 1rem var(--sans)}
+.msg{margin-top:12px;color:#c3d0d8;font-size:.93rem}.msg:empty{display:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.agree input{flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:#0f6f68}
+.agree a{color:#74d3c6;text-decoration:underline;text-underline-offset:3px}
+.privacy{margin-top:48px;max-width:46em;color:#c3d0d8;font-size:.93rem}.privacy h3{color:#fff;font:700 1rem/1.4 var(--sans);margin-bottom:4px}
+.ml{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}footer .ml{color:#74d3c6}
+.end{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);color:#c3d0d8;font-size:.88rem}
+@media(max-width:960px){
+ .bar{flex-wrap:wrap;padding:12px 0;gap:10px}nav{width:100%;justify-content:space-between}
+ html{scroll-padding-top:140px}
+ .hero,.intro,.fg{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}
+ .talks{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .intro{padding:0}.row{flex-wrap:wrap;gap:12px 16px;padding:18px}.row time{width:100%}.row time b{font-size:2.1rem;min-width:40px}.what{flex:1 1 200px}.mini{width:72px;height:80px}.btns{max-width:none;justify-content:flex-start;width:100%}.tba .what{flex-basis:100%}
+ .container{width:calc(100% - 32px)}.hero{margin-top:24px;padding:24px 18px;gap:32px}
+ nav{padding:3px}nav a{padding:7px 8px;font-size:.72rem;letter-spacing:0}
+ .grid,.people{grid-template-columns:1fr}.people div+div{border-left:0;border-top:1px dashed var(--line)}
+ .tiles{gap:12px}.tile{padding:11px 10px;gap:9px}.tile .ico{width:32px;height:32px}.tile b{font-size:.92rem}
+ .intro{padding:0 20px 22px}.kick{margin:0 -20px;padding-left:20px}.band{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.theme-toggle{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--navy);cursor:pointer}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.theme-toggle svg{width:17px;height:17px}
+.bar nav{margin-left:auto}
+.theme-toggle .icon-moon,[data-theme=dark] .theme-toggle .icon-sun{display:none}
+[data-theme=dark] .theme-toggle .icon-moon{display:block}
+@media(max-width:960px){.theme-toggle{order:1;margin-left:auto}.bar nav{order:2;margin-left:0}}
+/* Night mode, same colours as the homepage */
+[data-theme=dark]{color-scheme:dark;--ink:#e3e8eb;--muted:#9eafb8;--accent:#74d3c6;--blue:#94b8ea;--line:#2b3c47}
+[data-theme=dark] body{background:linear-gradient(180deg,#111d27,#0c151d)}
+[data-theme=dark] :focus-visible{outline-color:#74d3c6}
+[data-theme=dark] header{background:#0f1b24;border-bottom-color:rgba(255,255,255,.06);box-shadow:none}
+[data-theme=dark] .theme-toggle{color:#dbe5ea}
+[data-theme=dark] nav{background:rgba(255,255,255,.06);color:#c3cdd3}
+[data-theme=dark] nav a:hover{background:rgba(255,255,255,.1);color:#f6a96f}
+[data-theme=dark] .prog{background:#15242f;border-color:#243541}[data-theme=dark] .row+.row{border-top-color:#243541}[data-theme=dark] .row.ask{background:#17302f}
+[data-theme=dark] .lec{background:rgba(246,169,111,.12);border-color:rgba(246,169,111,.35);color:#f6a96f}
+[data-theme=dark] .hero{background:linear-gradient(160deg,#13212b 55%,#12282b)}
+[data-theme=dark] .nextc{background:linear-gradient(160deg,#15242f 40%,#143233)}
+[data-theme=dark] .intro{background:linear-gradient(160deg,#15242f 55%,#142a30)}
+[data-theme=dark] :is(.hero,.nextc,.intro){border-color:rgba(255,255,255,.06);border-left-color:var(--accent);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+[data-theme=dark] :is(.tags li,.lead,.lede,.btn,.filters button,.none){background:#15242f;border-color:rgba(116,211,198,.35)}
+[data-theme=dark] :is(.tags li,.lead,.lede,.btn){border-left-color:var(--accent);box-shadow:none}
+[data-theme=dark] .lead{color:#b3c0c7}
+[data-theme=dark] :is(.btn:hover,.filters button:hover){background:#1d3640}
+[data-theme=dark] :is(.btn.solid,.filters button[aria-pressed=true]){background:var(--accent);border-color:var(--accent);color:#0e2a27}
+[data-theme=dark] .card{background:#15242f;border-color:#243541;border-left-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+[data-theme=dark] .talk.card{border-left-color:var(--c)}
+[data-theme=dark] :is(.ct,.kick){border-bottom-color:#243541}
+[data-theme=dark] .band.tint{background:linear-gradient(180deg,#13212b,#12202a);border-color:rgba(255,255,255,.04)}
+[data-theme=dark] .c1{--c:#c4aef0;--t:rgba(196,174,240,.14)}[data-theme=dark] .c2{--c:#8fbbe9;--t:rgba(143,187,233,.13)}[data-theme=dark] .c3{--c:#f6a96f;--t:rgba(246,169,111,.13)}[data-theme=dark] .c4{--c:#74d3c6;--t:rgba(116,211,198,.13)}
+[data-theme=dark] .tile .ico{background:rgba(255,255,255,.06)}
+[data-theme=dark] .quote,[data-theme=dark] .nextc .ph{background:rgba(116,211,198,.13)}
+[data-theme=dark] .pill{background:rgba(246,169,111,.12);border-color:rgba(246,169,111,.35);color:#f6a96f}
+[data-theme=dark] .upcoming{--sb:rgba(143,187,233,.13);--sc:#8fbbe9}[data-theme=dark] .completed{--sb:rgba(116,211,198,.13);--sc:#74d3c6}[data-theme=dark] .postponed{--sb:rgba(246,169,111,.13);--sc:#f6a96f}
+[data-theme=dark] .ph g{fill:#74d3c6}
+[data-theme=dark] footer{background:#0a131a}
+[data-theme=dark] input{background:#15242f;border-color:#6d8290}
+/* section headings line up with the content */
+.intro{padding:0 0 26px!important}.intro h2{text-wrap:balance}
+@media(max-width:700px){.intro{padding:0 0 18px!important}.row{align-items:flex-start}}
+.from{display:inline-flex;align-items:center;gap:10px}.flag{width:30px;height:20px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+@media(max-width:640px){.from{flex-basis:100%;margin-top:6px}}
+/* nine-part structure */
+.band,.band.tint{margin-top:0}[hidden]{display:none!important}
+nav{padding:4px 6px;gap:0}nav a{padding:8px 9px;font-size:.76rem;letter-spacing:.02em}
+.menu{display:none;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:600 .9rem/1.4 var(--sans);cursor:pointer}
+@media(max-width:1100px){html{scroll-padding-top:96px}.bar{position:relative;flex-wrap:nowrap}.bar .theme-toggle{order:1;margin-left:auto}.menu{display:block;order:2}
+ .bar nav{display:none;position:absolute;top:calc(100% + 1px);right:0;width:240px;margin:0;padding:8px;flex-direction:column;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px rgba(17,43,58,.18)}
+ .bar nav.open{display:flex}.bar nav a{padding:11px 16px;font-size:.95rem;letter-spacing:0;text-transform:none;border-radius:8px}.bar nav a:hover{background:#e1f1ee}}
+@media(max-width:640px){.bar{gap:10px}.brand{gap:10px;min-width:0}.brand small{font-size:.72rem;line-height:1.35}.menu{padding:7px 12px}}
+[data-theme=dark] .bar nav{background:#1a2a35}
+@media(min-width:1101px){[data-theme=dark] .bar nav{background:rgba(255,255,255,.06)}}
+.grid>.card .people{grid-template-columns:1fr}.grid>.card .people div+div{border-left:0;border-top:1px dashed var(--line)}
+.stack{display:flex;flex-direction:column;gap:32px}
+.more{--c:var(--accent);align-items:center;background:#e1f1ee}[data-theme=dark] .more{background:#17302f}
+.reg{background:var(--navy);color:#fff;padding:72px 0}[data-theme=dark] .reg{background:#0a131a}
+.reg h2{font-size:clamp(2.2rem,4.4vw,3.3rem)}.reg h2 em{color:#74d3c6}.reg .say{color:#c3d0d8;margin-top:14px;max-width:32em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+select,textarea{display:block;width:100%;margin-top:5px;padding:10px 14px;border:1px solid #8fa3af;border-radius:8px;background:#fff;color:var(--ink);font:400 1rem/1.5 var(--sans)}
+[data-theme=dark] :is(select,textarea){background:#15242f;border-color:#6d8290}
+form.light{border:0;border-radius:0;background:none}.light .msg{color:var(--muted)}.light .agree a{color:var(--blue)}
+fieldset{margin:0 0 14px;padding:0;border:0;display:flex;flex-wrap:wrap;gap:6px 22px}legend{padding:0;margin-bottom:4px;font-weight:600;font-size:.93rem}
+.pick{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}.pick input{width:18px;height:18px;margin:0;accent-color:#0f6f68}
+.faq details{margin:0;padding:16px 26px}.faq details+details{border-top:1px solid #e3ebea}.faq summary{color:var(--ink);font-size:1.05rem}.faq details p{margin-top:8px;font-size:1rem;max-width:46em}
+[data-theme=dark] .faq details+details{border-top-color:#243541}
+.prog .none{background:none}
+footer{padding-top:44px;border-top:1px solid var(--line)}footer .privacy{margin-top:0}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+/* series identity, above the poster: light blue, with the wavelet -> samples -> network figure behind the text */
+.ident{--h:#17212b;--e:#1d5c96;--p:#4a5b69;--w:#1d5c96;--ax:#b5cbdf;--s:#b8460f;--n:#0f6f68;--nf:#fff;position:relative;overflow:hidden;margin-top:24px;padding:16px 34px 18px;border:1px solid #c2d8ec;border-radius:14px;background:linear-gradient(100deg,#edf4fb,#d6e6f5);box-shadow:0 12px 30px rgba(17,43,58,.08)}
+.tx{position:relative;z-index:1}
+.eye{color:var(--e);font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.globe{width:1.35em;height:1.35em;margin-right:.5em;vertical-align:-.3em}
+.ident h1{font-size:clamp(1.6rem,2.45vw,1.9rem);line-height:1.15;letter-spacing:-.01em;margin-top:2px;color:var(--h);text-wrap:balance}
+.tag{margin-top:4px;font:italic 400 1.12rem/1.3 var(--serif);color:var(--e)}.say2{margin-top:4px;color:var(--p);font-size:.9rem;line-height:1.5}
+.back{position:absolute;right:0;top:0;height:100%;width:1120px}
+.wa{fill:none;stroke:var(--w);stroke-width:3;stroke-linejoin:round}.ax{stroke:var(--ax)}.st1{stroke:var(--s);stroke-width:1.5}.sa{fill:var(--s)}.ne{fill:none;stroke:var(--n);stroke-opacity:.38}.no1{fill:var(--nf);stroke:var(--n);stroke-width:2.4}
+[data-theme=dark] .ident{--h:#e3e8eb;--e:#94b8ea;--p:#a9b8c2;--w:#8fbbe9;--ax:#33495c;--s:#f6a96f;--n:#74d3c6;--nf:#1a3044;background:linear-gradient(100deg,#152739,#1c3650);border-color:#2a4660;box-shadow:none}
+/* nothing is drawn behind the heading: the figure starts where the text ends, and shows less on narrow windows */
+.phone1{display:none}
+@media(min-width:1050px) and (max-width:1119px){.wide1{-webkit-mask-image:linear-gradient(90deg,transparent 866px,#000 894px);mask-image:linear-gradient(90deg,transparent 866px,#000 894px)}}
+@media(max-width:1049px){.tx{max-width:calc(100% - 128px)}.wide1{-webkit-mask-image:linear-gradient(90deg,transparent 984px,#000 1003px);mask-image:linear-gradient(90deg,transparent 984px,#000 1003px)}}
+@media(max-width:700px){.wide1{display:none}.phone1{display:block}}
+@media(max-width:700px){.ident{margin-top:16px;padding:16px 18px 98px}.tx{max-width:none}.eye{font-size:.72rem;letter-spacing:.03em}.back{top:auto;bottom:8px;height:84px;width:636px;-webkit-mask-image:none;mask-image:none}}
+.nextup{margin-top:24px;font-size:1.7rem}
+/* Seminars dropdown in the menu */
+.drop{position:relative}.drop button{display:inline-flex;align-items:center;gap:6px;padding:8px 9px;border:0;border-radius:999px;background:none;color:inherit;font:600 .76rem/1.7 var(--sans);letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+.drop button:hover,.drop.open button{background:#fff;color:#b8460f}.drop svg{transition:transform .2s}.drop.open:not(.more-links) svg{transform:rotate(180deg)}
+[data-theme=dark] .drop button:hover,[data-theme=dark] .drop.open button{background:rgba(255,255,255,.1);color:#f6a96f}
+@media(min-width:1101px){nav{gap:4px}nav a,.drop button{padding-left:11px;padding-right:11px}
+ .sub{display:none;position:absolute;top:calc(100% + 12px);left:0;width:170px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 14px 30px rgba(17,43,58,.16)}.drop.open .sub{display:block}
+ .sub span{display:none}.sub a{display:block;padding:12px 18px;border-radius:0}.sub a+a{border-top:1px solid var(--line)}.sub a:hover{background:#e1f1ee}
+ .more-links .sub{left:auto;right:0;width:190px}.more-links button{padding-top:11px;padding-bottom:11px;margin-left:2px}.more-links svg{display:block}nav a,.drop button{padding-left:13px;padding-right:13px}.sub a{padding:12px 18px}
+ [data-theme=dark] .sub{background:#1a2a35}}
+@media(max-width:1100px){.drop button{display:none}.sub{display:flex;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.drop svg{transition:none}}
+/* next seminar: speaker in a light blue panel, talk on the right */
+.poster{display:grid;grid-template-columns:290px 1fr;margin-top:12px;overflow:hidden;border:1px solid #c9dbe9;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(17,43,58,.08)}
+.sp{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:28px 22px;text-align:center;background:linear-gradient(160deg,#edf4fb,#d6e6f5)}
+.pp{flex:none;width:184px;height:184px;border-radius:50%;object-fit:cover;object-position:50% 0;border:4px solid #fff;box-shadow:0 0 0 2px var(--accent),0 8px 20px rgba(17,43,58,.14);background:#d5ebe6;color:var(--accent);overflow:hidden;display:grid;place-items:end center}
+.pp svg{width:88%;display:block}.pd{place-items:center;font-weight:700;font-size:.95rem;line-height:1.25}.pd b{display:block;font:400 3.9rem/1 var(--serif)}
+.pw b{display:block;font:400 1.5rem/1.2 var(--serif);color:var(--accent)}.pw span{display:block;margin-top:4px;color:var(--muted);font-weight:500;font-size:.93rem;line-height:1.45;text-wrap:balance}
+.tk{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:26px 34px 22px;min-width:0}
+.nh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:24px}.nh .nextup{margin:0}
+.tk h2{font-size:clamp(1.45rem,2.3vw,1.75rem);line-height:1.2;letter-spacing:-.008em;text-wrap:balance}
+.pa{margin-top:10px}.pa p{color:#40505c;font-size:.94rem;line-height:1.65;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.pa.full p{display:block}
+.pa button{margin-top:4px;padding:0;border:0;background:none;color:var(--blue);font:600 .93rem/1.5 var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pf{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin-top:18px;padding-top:16px;border-top:1px solid #dbe6ee;font-weight:600;font-size:.95rem}.pf b{font:400 1.35rem/1.2 var(--serif);color:var(--accent)}
+[data-theme=dark] .poster{background:#15242f;border-color:#2a4660;box-shadow:none}[data-theme=dark] .sp{background:linear-gradient(160deg,#152739,#1c3650)}[data-theme=dark] .pp{border-color:#1a3044;background:#1d3f42}[data-theme=dark] .pa p{color:#c3cdd3}[data-theme=dark] .pf{border-top-color:#2b3c47}
+@media(max-width:900px){.poster{grid-template-columns:230px 1fr}.sp{padding:24px 16px}.pp{width:150px;height:150px}.pd b{font-size:3.1rem}.tk{padding:22px 24px 18px}}
+@media(max-width:640px){.poster{grid-template-columns:1fr}.sp{flex-direction:row;justify-content:flex-start;gap:18px;padding:18px;text-align:left}.pp{width:104px;height:104px;border-width:3px}.pd{text-align:center;font-size:.8rem;line-height:1.15}.pd b{font-size:2.2rem}.pw b{font-size:1.35rem}.tk{padding:18px}.pf .from{margin-top:0}}
+/* seminar card: plain sans headings, teal top line, light green panel */
+.nh{margin-top:26px}.nh .nextup{font:600 1.55rem/1.3 var(--sans);letter-spacing:-.015em}.lab1{color:var(--accent);font-weight:500;font-size:1.05rem}
+.poster{border-top:4px solid var(--accent);border-color:var(--accent) #d8e5e2 #d8e5e2}.sp{background:#e6efec}
+.tk h2{font:400 clamp(1.45rem,2.4vw,1.8rem)/1.22 var(--serif);letter-spacing:-.005em}
+.pw b{font:600 1.25rem/1.3 var(--sans);letter-spacing:-.01em}.pf b{font:600 1.15rem/1.3 var(--sans);letter-spacing:-.01em}
+[data-theme=dark] .poster{border-color:var(--accent) #243541 #243541}[data-theme=dark] .sp{background:#1a302f}
+@media(max-width:640px){.nh .nextup{font-size:1.2rem}.lab1{font-size:.93rem}.pw b{font-size:1.15rem}}
+@media(min-width:901px){.tk h2 span{display:block}} /* a title with a colon breaks after the colon */
+/* ---- COLOUR THEME: Slate and Teal, refined. Change the light colours in this one line ---- */
+:root{--p-accent:#0f625d;--p-second:#8a5a2b;--p-dark:#1b2a38;--p-ink:#18232e;--p-muted:#55636f;--p-page:#f8f9f9;--p-band:#eef2f3;--p-hd:#fbf8f3;--p-line:#dbe2e5;--p-panel:#e5f0ee;--p-i1:#edf5f4;--p-i2:#d2e6e3;--p-ib:#c0d9d6;--p-ih:#18232e;--p-ie:#0f625d;--p-ip:#4c5b67;--p-w:#2f5d86;--p-s:#a8552a;--p-net:#0f625d;--p-nf:#ffffff;}
+:root:not([data-theme=dark]){--ink:var(--p-ink);--muted:var(--p-muted);--navy:var(--p-dark);--accent:var(--p-accent);--blue:var(--p-accent);--line:var(--p-line);color:var(--p-ink)}
+:root:not([data-theme=dark]) body{background:var(--p-page)}
+:root:not([data-theme=dark]) header{background:var(--p-hd);border-bottom-color:var(--p-line);box-shadow:0 1px 8px rgba(20,25,35,.04)}:root:not([data-theme=dark]) .bar nav{background:var(--p-band)}
+:root:not([data-theme=dark]) nav a:hover,:root:not([data-theme=dark]) .drop button:hover,:root:not([data-theme=dark]) .drop.open button{color:var(--p-accent)}:root:not([data-theme=dark]) .sub a:hover{background:var(--p-panel)}
+@media(max-width:1100px){:root:not([data-theme=dark]) .bar nav{background:#fff}}
+:root:not([data-theme=dark]) .ident{--h:var(--p-ih);--e:var(--p-ie);--p:var(--p-ip);--w:var(--p-w);--ax:color-mix(in srgb,var(--p-w) 40%,transparent);--s:var(--p-s);--n:var(--p-net);--nf:var(--p-nf);background:linear-gradient(100deg,var(--p-i1),var(--p-i2));border-color:var(--p-ib)}
+:root:not([data-theme=dark]) .poster{border-color:var(--p-accent) var(--p-line) var(--p-line)}:root:not([data-theme=dark]) .sp{background:var(--p-panel)}:root:not([data-theme=dark]) .pp{background-color:var(--p-band)}:root:not([data-theme=dark]) .pf{border-top-color:var(--p-line)}:root:not([data-theme=dark]) .lab1{color:var(--p-second)}
+:root:not([data-theme=dark]) .btn{border-color:var(--p-line);border-left-color:var(--p-accent)}:root:not([data-theme=dark]) .btn.solid{border-color:var(--p-accent)}
+:root:not([data-theme=dark]) .band.tint{background:var(--p-band);border-color:var(--p-line)}
+:root:not([data-theme=dark]) :is(.card,.prog){border-color:var(--p-line)}:root:not([data-theme=dark]) .card{border-left-color:var(--p-accent)}:root:not([data-theme=dark]) .ct,:root:not([data-theme=dark]) .row+.row,:root:not([data-theme=dark]) .faq details+details{border-color:var(--p-line)}
+:root:not([data-theme=dark]) :is(.row.ask,.more){background:var(--p-panel)}
+:root:not([data-theme=dark]) :is(.c1,.c3){--c:var(--p-second);--t:var(--p-band)}:root:not([data-theme=dark]) :is(.c2,.c4){--c:var(--p-accent);--t:var(--p-panel)}
+:root:not([data-theme=dark]) .upcoming,:root:not([data-theme=dark]) .completed{--sb:var(--p-panel);--sc:var(--p-accent)}
+:root:not([data-theme=dark]) .reg h2 em{color:color-mix(in srgb,var(--p-panel) 70%,var(--p-second))}:root:not([data-theme=dark]) :is(.reg,footer) :is(.ml,.agree a){color:var(--p-panel)}:root:not([data-theme=dark]) .reg form{border-color:rgba(255,255,255,.2);border-left-color:var(--p-panel)}
+:root:not([data-theme=dark]) :is(.agree input,.pick input){accent-color:var(--p-accent)}
+[data-theme=dark] .ident{--e:#7fd0c4;--p:#aebbc3;--w:#8fb3d1;--ax:#364a59;--s:#dfa67c;--n:#7fd0c4;--nf:#1d303c;background:linear-gradient(100deg,#15282e,#1c3c40);border-color:#2a484c}
+[data-theme=dark] .poster{border-color:var(--accent) #263843 #263843}[data-theme=dark] .sp{background:#1a3035}[data-theme=dark] .lab1{color:#dfa67c}
+[data-theme=dark] :is(.row.ask,.more){background:#1a3035}
+[data-theme=dark] :is(.c1,.c3){--c:#dfa67c;--t:rgba(223,166,124,.13)}[data-theme=dark] :is(.c2,.c4){--c:#74d3c6;--t:rgba(116,211,198,.13)}
+[data-theme=dark] .upcoming{--sb:rgba(116,211,198,.13);--sc:#74d3c6}
+[data-theme=dark] .drop button:hover,[data-theme=dark] .drop.open button,[data-theme=dark] nav a:hover{color:#7fd0c4}
+.cap{padding:0 24px 18px;color:var(--muted);font-size:.92rem}
+.conf dd{flex-wrap:wrap}.dl{list-style:none;flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:3px;font-size:.92rem;color:var(--muted)}.dl b{color:var(--p-second);font-weight:600}.dl .gone{text-decoration:line-through;opacity:.75}.dl .gone b{color:inherit}.conf+.cap{padding-top:14px;border-top:1px solid var(--line)}
+[data-theme=dark] .dl b{color:#dfa67c}
+@media(max-width:640px){.conf div{grid-template-columns:1fr!important;gap:2px!important}}
+.card.org{flex-direction:row;align-items:center;gap:22px;padding:26px}.ini{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.org h3{margin:2px 0 6px;font:400 1.45rem/1.25 var(--serif)}.org p{color:var(--muted);line-height:1.55}.org .role{color:var(--p-second);font-size:.9rem;font-weight:700}.org .ml{display:inline-block;margin-top:8px}
+[data-theme=dark] .ini{border-color:#15242f}[data-theme=dark] .org .role{color:#dfa67c}
+@media(max-width:480px){.card.org{gap:16px;padding:20px 18px;align-items:flex-start}.ini{width:76px;height:76px}}
+.spkcard{margin-top:32px;padding:44px 40px 34px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;box-shadow:0 14px 34px rgba(17,43,58,.08)}
+.faces{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px;text-align:center}.faces li[hidden]{display:none}.faces .none{grid-column:1/-1}
+.face{display:block;width:150px;height:150px;margin:0 auto 16px;padding:0;overflow:hidden;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--accent),0 8px 20px rgba(17,43,58,.1);background:var(--t);color:var(--c)}
+button.face{cursor:pointer;transition:transform .2s}button.face:hover{transform:translateY(-3px)}.face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}.face svg{display:block;width:100%;height:100%}
+.faces h3{font:400 1.3rem/1.25 var(--serif)}.faces p{max-width:17em;margin:5px auto 0;color:var(--muted);font-size:.93rem;line-height:1.5;text-wrap:balance}
+.morebox{margin-top:34px;text-align:center}.morebox:has([hidden]){display:none}
+[data-theme=dark] .spkcard{background:#15242f;border-color:var(--accent) #263843 #263843;box-shadow:none}[data-theme=dark] .face{border-color:#15242f}
+@media(max-width:640px){.spkcard{padding:28px 14px 24px}.faces{grid-template-columns:1fr 1fr;gap:28px 12px}.face{width:112px;height:112px;margin-bottom:12px}.faces h3{font-size:1.1rem}.faces p{font-size:.85rem}}
+/* Section headings as on the homepage: title on the left, one line of text on the right */
+.intro{grid-template-columns:auto minmax(0,1fr);gap:16px 60px;align-items:center}.intro .lede{justify-self:end;max-width:33em;padding-left:22px;border-left:3px solid var(--accent)!important;border-radius:0}
+@media(max-width:960px){.intro{gap:16px 36px}.intro h2{font-size:clamp(1.9rem,4.6vw,2.6rem)}.intro .lede{font-size:.95rem;line-height:1.6}}
+@media(max-width:640px){.intro{grid-template-columns:1fr}.intro .lede{justify-self:start;padding-left:14px}}
+/* Lists of seminars */
+.feat{margin-top:64px}#featlist{border-top-color:var(--p-second)!important}#featlist .num{color:var(--p-second)}.ttl{font:400 1.22rem/1.3 var(--serif)}.feat+.grid{margin-top:64px}[data-theme=dark] #featlist .num{color:#dfa67c}[data-theme=dark] #featlist{border-top-color:#dfa67c!important}
+.prog{border-top:4px solid var(--accent)!important;border-radius:16px}
+.lines{list-style:none;margin:0;padding:0}.ln{display:grid;grid-template-columns:172px 150px minmax(0,1fr) auto;align-items:center;gap:8px 24px;min-height:62px;padding:10px 28px}.ln+.ln{border-top:1px solid var(--line)}
+.ln .num{color:var(--accent);font-weight:700;font-size:.95rem}.ln time b{display:block;font-weight:600;line-height:1.35}.ln small{display:block;color:var(--muted);font-size:.85rem;line-height:1.4}
+.tt button{padding:0;border:0;background:none;color:var(--ink);font:400 1.22rem/1.3 var(--serif);text-align:left;cursor:pointer;text-wrap:pretty}.tt button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.tt p{margin-top:3px;color:var(--muted);font-size:.92rem;line-height:1.5}.tt p b{color:var(--ink);font-weight:600}.soon{color:var(--muted)}
+.ln.next{padding-top:18px;padding-bottom:18px;background:color-mix(in srgb,var(--p-panel) 55%,transparent)}
+.cal{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--accent);cursor:pointer}.cal:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.act .links{display:flex;flex-wrap:wrap;gap:8px}.ln:has(.links) .act,.ln:has(.act .mut) .act{grid-column:3/5}.ln:has(.links) .tt,.ln:has(.act .mut) .tt{grid-column:3/5}.act .btn{padding:7px 14px;font-size:.85rem}.prog .row.ask{padding:18px 28px}.prog .row.ask h3{font-size:1.25rem}
+[data-theme=dark] .prog{border-color:var(--accent) #263843 #263843!important}[data-theme=dark] .ln.next{background:#1a3035}[data-theme=dark] .cal:hover{color:#10202a}[data-theme=dark] .tt button{color:#eef3f5}
+@media(max-width:760px){.ln{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 18px}.ln .num{grid-area:1/1}.ln time{grid-area:2/1;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.tt{grid-area:3/1/4/3;margin-top:4px}.act{grid-area:1/2/3/3}.ln:has(.links) .act,.ln:has(.act .mut) .act{grid-area:4/1/5/3;margin-top:8px}.ln:has(.links) .tt,.ln:has(.act .mut) .tt{grid-area:3/1/4/3}.prog .row.ask{padding:18px}}
+.sub{width:max-content}.sub a{white-space:nowrap}
+/* Join us: one card, Register and Propose a talk inside */
+.joincard{margin-top:20px;padding:32px 36px 28px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;box-shadow:0 14px 34px rgba(17,43,58,.08)}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sub1,.sub2{display:flex;flex-direction:column;padding:26px 28px;border-radius:14px;line-height:1.6}
+.sub1{background:linear-gradient(140deg,#0f625d,#15525a);color:#e3efed}.sub2{background:var(--p-panel);border:1px solid var(--line)}
+.joincard h3{margin-bottom:8px;font:400 1.4rem/1.25 var(--serif)}.sub1 h3,.sub2 h3{font-size:1.65rem}.sub1 h3{color:#fff}
+.ask1{margin:12px 0 20px;font-size:.93rem}.sub1 .ask1 b{color:#fff}.go{margin-top:auto}.go .btn{padding:12px 22px;font-size:.98rem}.joincard .sub1 a.btn.btn{background:#fff;border:1px solid #fff;color:#0f625d}
+.go .msg{margin-top:10px;font-weight:600}.go .msg:empty{display:none}.sub1 .msg{color:#fff}.sub2 .msg{color:var(--accent)}
+.info{gap:20px 48px;margin-top:30px;padding:0 6px}.info .rows div{padding:9px 0;grid-template-columns:104px 1fr;gap:14px;font-size:.95rem;line-height:1.5}
+.joincard .alt{margin-top:24px;padding:16px 6px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+[data-theme=dark] .joincard{background:#15242f;border-color:var(--accent) #263843 #263843;box-shadow:none}[data-theme=dark] .sub1{background:linear-gradient(140deg,#17504e,#17404a)}[data-theme=dark] .sub2{background:#1a2c38;border-color:#2a3d49}
+@media(max-width:760px){.subs{grid-template-columns:1fr}.joincard{padding:22px 18px}.sub1,.sub2{padding:22px 20px}}
+/* Footer: logo, links, contact, privacy folded */
+footer .fgrid{display:grid;grid-template-columns:2.2fr 1fr 1.1fr 1.2fr;gap:32px 36px;padding-bottom:30px}
+footer .fbrand{display:flex;gap:16px;align-items:flex-start}footer .fbrand svg{width:62px;height:62px;flex:none}
+footer .fbrand b{font-size:1.3rem;line-height:1.2}footer .fbrand p{margin:3px 0 0;font-size:.92rem;line-height:1.5;color:#c3d0d8}
+footer .fbrand .ftag{font-family:"DM Serif Display",serif;font-style:italic;color:#74d3c6;font-size:1rem}
+footer h3{font:600 .95rem/1.4 "DM Sans",sans-serif;color:#74d3c6;margin:0 0 8px}
+footer .fgrid a{display:block;width:fit-content;color:#e6edf1;font-size:.94rem;line-height:1.5;padding:4px 0;text-decoration:none}footer .fgrid a:hover{text-decoration:underline;text-underline-offset:3px}
+footer .fpriv{border-top:1px solid rgba(255,255,255,.16);padding:16px 0;scroll-margin-top:110px}
+footer .fpriv summary{cursor:pointer;font-weight:600;font-size:.94rem;color:#e6edf1}
+footer .fpriv p{margin:10px 0 0;max-width:72em;font-size:.92rem;line-height:1.65;color:#c3d0d8}
+footer .fend{border-top:1px solid rgba(255,255,255,.16);margin:0;padding-top:16px;font-size:.88rem;color:#c3d0d8}
+@media(max-width:960px){footer .fgrid{grid-template-columns:1fr 1fr 1.4fr}footer .fbrand{grid-column:1/-1}}
+@media(max-width:560px){footer .fgrid{grid-template-columns:1fr 1fr;gap:24px 20px}footer .fgrid>div:last-child{grid-column:1/-1}}
+/* About: one full card, small cards inside */
+.by{margin-top:14px;font-weight:500;line-height:1.5}.by a{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.by a:hover{text-decoration-thickness:2px}
+.abt{overflow:hidden;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;box-shadow:0 14px 34px rgba(17,43,58,.08)}
+.atop{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:40px;padding:30px 40px;background:linear-gradient(100deg,var(--p-i2),var(--p-i1));border-bottom:1px solid var(--line)}
+.seal img{display:block;width:240px;height:auto;border-radius:50%;box-shadow:0 10px 26px rgba(17,43,58,.14)}
+.mtx h2{font-size:clamp(2.1rem,4vw,2.9rem);letter-spacing:-.02em}
+.say{margin-top:12px;font-size:1.08rem;line-height:1.65;text-wrap:pretty}
+.anv{margin-top:12px;color:var(--muted);font-size:.95rem;line-height:1.6;text-wrap:pretty}
+.abody{padding:30px 40px 40px}
+.sh{margin:32px 0 14px;font:400 1.5rem/1.2 var(--serif)}.sh:first-child{margin-top:0}
+.goals,.how,.tcols{display:grid;gap:14px}.goals{list-style:none;grid-template-columns:repeat(5,1fr)}.how{grid-template-columns:repeat(5,1fr)}.tcols{grid-template-columns:repeat(3,1fr)}
+.goals li{padding:18px 16px;background:var(--p-page);border:1px solid var(--line);border-radius:12px}
+.gi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p-panel);color:var(--accent)}
+.goals b{display:block;margin-top:12px;line-height:1.35}.goals p{margin-top:5px;color:var(--muted);font-size:.9rem;line-height:1.55;text-wrap:pretty}
+.how div{padding:16px;border-radius:12px;background:linear-gradient(140deg,#0f625d,#15525a);color:#fff}
+.how dt{display:flex;align-items:center;gap:8px;color:#cfe6e2;font-size:.88rem;font-weight:600}
+.how dd{margin-top:8px;color:#dcecea;font-size:.86rem;line-height:1.5;text-wrap:pretty}.how dd b{display:block;margin-bottom:2px;color:#fff;font-size:1rem;line-height:1.35}
+.theme{overflow:hidden;background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px}
+.theme h4{margin:0;padding:11px 18px;font:400 1.2rem/1.3 var(--serif);color:var(--c);background:var(--t)}
+.theme ul{list-style:none}.theme li{display:flex;gap:12px;padding:13px 18px}.theme li+li{border-top:1px dashed var(--line)}
+.theme p{line-height:1.4}.theme b{display:block}.theme p span{color:var(--muted);font-size:.88rem}
+.t1{--c:var(--accent);--t:var(--p-panel)}.t2{--c:var(--navy);--t:#e9eff3}.t3{--c:var(--p-second);--t:#f5ede3}
+[data-theme=dark] .abt{background:#15242f;border-color:var(--accent) #263843 #263843;box-shadow:none}[data-theme=dark] .atop{background:linear-gradient(100deg,#1c3c40,#15282e)}
+[data-theme=dark] .goals li{background:#1a2c38;border-color:#2a3d49}[data-theme=dark] .theme{background:#1a2c38;border-color:var(--c) #2a3d49 #2a3d49}[data-theme=dark] .gi{background:#203c40}[data-theme=dark] .how div{background:linear-gradient(140deg,#174a49,#17404a)}
+[data-theme=dark] .t1{--t:#1a3035}[data-theme=dark] .t2{--c:#a9c4d8;--t:#1d2e3b}[data-theme=dark] .t3{--c:#dfa67c;--t:#2c2a2a}
+@media(max-width:1000px){.atop{gap:28px;padding:26px 28px}.seal img{width:200px}.abody{padding:26px 28px 30px}.goals{grid-template-columns:1fr 1fr}.goals li:last-child{grid-column:1/-1}.how{grid-template-columns:repeat(6,1fr)}.how div{grid-column:span 2}.how div:nth-child(n+4){grid-column:span 3}.tcols{grid-template-columns:1fr}}
+@media(max-width:640px){.atop{grid-template-columns:1fr;gap:20px;padding:24px 18px}.seal{justify-self:center}.seal img{width:220px}.abody{padding:22px 14px 16px}.goals,.how{grid-template-columns:1fr;gap:10px}.goals li:last-child{grid-column:auto}
+ .goals li{display:grid;grid-template-columns:40px 1fr;gap:0 14px;padding:16px}.gi{grid-row:span 2}.goals b{margin:0}.goals p{margin-top:4px}
+ .how div:nth-child(n){grid-column:auto;display:grid;grid-template-columns:112px 1fr;padding:13px 16px}.how dt{align-self:start}.how dd{margin:0}}
+.logo{flex:none;width:50px;height:50px}
+@media(max-width:640px){.logo{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="container">Demo: the Seminar I speaker, title and abstract are only a sample. Dates are proposed.</div></div>
+<header><div class="container bar">
+<a class="brand" href="#top" title="Back to the top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.500" fill="#fbf8f1" stroke="#0f625d" stroke-width="5"/><path d="M22.00 29.603L22.50 29.549L23.00 29.496L23.50 29.446L24.00 29.400L24.50 29.362L25.00 29.334L25.50 29.319L26.00 29.321L26.50 29.343L27.00 29.390L27.50 29.465L28.00 29.571L28.50 29.712L29.00 29.890L29.50 30.107L30.00 30.365L30.50 30.664L31.00 31.004L31.50 31.381L32.00 31.793L32.50 32.235L33.00 32.700L33.50 33.181L34.00 33.667L34.50 34.148L35.00 34.612L35.50 35.046L36.00 35.436L36.50 35.768L37.00 36.027L37.50 36.200L38.00 36.275L38.50 36.239L39.00 36.083L39.50 35.799L40.00 35.382L40.50 34.830L41.00 34.145L41.50 33.331L42.00 32.395L42.50 31.350L43.00 30.210L43.50 28.994L44.00 27.721L44.50 26.416L45.00 25.104L45.50 23.809L46.00 22.560L46.50 21.383L47.00 20.302L47.50 19.343L48.00 18.526L48.50 17.870L49.00 17.390L49.50 17.098L50.00 17.000L50.50 17.098L51.00 17.390L51.50 17.870L52.00 18.526L52.50 19.343L53.00 20.302L53.50 21.383L54.00 22.560L54.50 23.809L55.00 25.104L55.50 26.416L56.00 27.721L56.50 28.994L57.00 30.210L57.50 31.350L58.00 32.395L58.50 33.331L59.00 34.145L59.50 34.830L60.00 35.382L60.50 35.799L61.00 36.083L61.50 36.239L62.00 36.275L62.50 36.200L63.00 36.027L63.50 35.768L64.00 35.436L64.50 35.046L65.00 34.612L65.50 34.148L66.00 33.667L66.50 33.181L67.00 32.700L67.50 32.235L68.00 31.793L68.50 31.381L69.00 31.004L69.50 30.664L70.00 30.365L70.50 30.107L71.00 29.890L71.50 29.712L72.00 29.571L72.50 29.465L73.00 29.390L73.50 29.343L74.00 29.321L74.50 29.319L75.00 29.334L75.50 29.362L76.00 29.400L76.50 29.446L77.00 29.496L77.50 29.549L78.00 29.603" fill="none" stroke="#b08a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(2.500 3) scale(.95)" d="M34 45H81V53C70 53 62 57 61 63C61 68 66 70 71 72V79H33V72C38 70 43 68 43 63C42 58 37 57 33 56.500C25 56 18 53 15 48H34Z" fill="#0f625d"/></svg><span><b data-name>NIHAAI</b><small data-full>New Ideas in Harmonic Analysis and AI</small></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><div class="drop"><button type="button" aria-expanded="false" aria-controls="sub">Seminars<svg viewBox="0 0 12 8" width="10" height="7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button><div class="sub" id="sub"><a href="#upcoming">Invited seminars</a><a href="#early-career">Early-career talks</a><a href="#past">Past talks</a></div></div><a href="#speakers">Speakers</a><a href="#committee">Committee</a><a href="#register">Register</a><div class="drop more-links"><button type="button" aria-label="More" title="More" aria-expanded="false" aria-controls="sub2"><svg viewBox="0 0 16 14" width="16" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2h12M2 7h12M2 12h12"/></svg></button><div class="sub" id="sub2"><a href="#propose">Propose a talk</a><a href="#contact">Contact and FAQ</a></div></div></nav>
+<button class="theme-toggle" type="button" aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+</div></header>
+<main id="top">
+<div class="container">
+<section class="ident"><div class="tx"><p class="eye"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.600M4.2 17h15.600"/></svg>International online seminar series · <span id="year">2027</span></p><h1>New Ideas in Harmonic Analysis and Artificial Intelligence</h1><p class="tag">From Theorems to Intelligence</p><p class="say2">Connecting mathematicians, researchers and AI scientists across the world through monthly research talks.</p></div><svg class="back wide1" viewBox="0 0 1120 148" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path class="ax" d="M806 74H976"/><path class="wa" d="M806 71.3L808 71.3L810 71.5L812 71.8L814 72.4L816 73.4L818 74.6L820 76.2L822 78.1L824 80.3L826 82.9L828 85.6L830 88.5L832 91.4L834 94.1L836 96.6L838 98.6L840 99.9L842 100.5L844 100.2L846 98.8L848 96.3L850 92.6L852 87.8L854 82.0L856 75.3L858 67.9L860 60.1L862 52.2L864 44.4L866 37.1L868 30.7L870 25.3L872 21.3L874 18.8L876 18.0L878 18.8L880 21.3L882 25.3L884 30.7L886 37.1L888 44.4L890 52.2L892 60.1L894 67.9L896 75.3L898 82.0L900 87.8L902 92.6L904 96.3L906 98.8L908 100.2L910 100.5L912 99.9L914 98.6L916 96.6L918 94.1L920 91.4L922 88.5L924 85.6L926 82.9L928 80.3L930 78.1L932 76.2"/><path class="ne" d="M976 74.0L1008 36.5M976 74.0L1008 61.5M976 74.0L1008 86.5M976 74.0L1008 111.5M1008 36.5L1038 24.0M1008 36.5L1038 49.0M1008 36.5L1038 74.0M1008 36.5L1038 99.0M1008 36.5L1038 124.0M1008 61.5L1038 24.0M1008 61.5L1038 49.0M1008 61.5L1038 74.0M1008 61.5L1038 99.0M1008 61.5L1038 124.0M1008 86.5L1038 24.0M1008 86.5L1038 49.0M1008 86.5L1038 74.0M1008 86.5L1038 99.0M1008 86.5L1038 124.0M1008 111.5L1038 24.0M1008 111.5L1038 49.0M1008 111.5L1038 74.0M1008 111.5L1038 99.0M1008 111.5L1038 124.0M1038 24.0L1068 36.5M1038 24.0L1068 61.5M1038 24.0L1068 86.5M1038 24.0L1068 111.5M1038 49.0L1068 36.5M1038 49.0L1068 61.5M1038 49.0L1068 86.5M1038 49.0L1068 111.5M1038 74.0L1068 36.5M1038 74.0L1068 61.5M1038 74.0L1068 86.5M1038 74.0L1068 111.5M1038 99.0L1068 36.5M1038 99.0L1068 61.5M1038 99.0L1068 86.5M1038 99.0L1068 111.5M1038 124.0L1068 36.5M1038 124.0L1068 61.5M1038 124.0L1068 86.5M1038 124.0L1068 111.5M1068 36.5L1096 61.5M1068 36.5L1096 86.5M1068 61.5L1096 61.5M1068 61.5L1096 86.5M1068 86.5L1096 61.5M1068 86.5L1096 86.5M1068 111.5L1096 61.5M1068 111.5L1096 86.5"/><path class="st1" d="M876 74V18.0"/><circle class="sa" cx="876" cy="18.0" r="3"/><path class="st1" d="M886 74V37.1"/><circle class="sa" cx="886" cy="37.1" r="3"/><path class="st1" d="M896 74V75.3"/><circle class="sa" cx="896" cy="75.3" r="3"/><path class="st1" d="M906 74V98.8"/><circle class="sa" cx="906" cy="98.8" r="3"/><path class="st1" d="M916 74V96.6"/><circle class="sa" cx="916" cy="96.6" r="3"/><path class="st1" d="M926 74V82.9"/><circle class="sa" cx="926" cy="82.9" r="3"/><path class="st1" d="M936 74V73.4"/><circle class="sa" cx="936" cy="73.4" r="3"/><path class="st1" d="M946 74V71.3"/><circle class="sa" cx="946" cy="71.3" r="3"/><path class="st1" d="M956 74V72.5"/><circle class="sa" cx="956" cy="72.5" r="3"/><path class="st1" d="M966 74V73.7"/><circle class="sa" cx="966" cy="73.7" r="3"/><path class="st1" d="M976 74V74.0"/><circle class="sa" cx="976" cy="74.0" r="3"/><circle class="no1" cx="1008" cy="36.5" r="5"/><circle class="no1" cx="1008" cy="61.5" r="5"/><circle class="no1" cx="1008" cy="86.5" r="5"/><circle class="no1" cx="1008" cy="111.5" r="5"/><circle class="no1" cx="1038" cy="24.0" r="5"/><circle class="no1" cx="1038" cy="49.0" r="5"/><circle class="no1" cx="1038" cy="74.0" r="5"/><circle class="no1" cx="1038" cy="99.0" r="5"/><circle class="no1" cx="1038" cy="124.0" r="5"/><circle class="no1" cx="1068" cy="36.5" r="5"/><circle class="no1" cx="1068" cy="61.5" r="5"/><circle class="no1" cx="1068" cy="86.5" r="5"/><circle class="no1" cx="1068" cy="111.5" r="5"/><circle class="no1" cx="1096" cy="61.5" r="5"/><circle class="no1" cx="1096" cy="86.5" r="5"/></svg><svg class="back phone1" viewBox="0 0 1120 148" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path class="ax" d="M0 74H946"/><path class="wa" d="M0 74.0L3 74.0L6 74.0L9 74.0L12 74.0L15 74.0L18 74.0L21 74.0L24 74.0L27 74.0L30 74.0L33 74.0L36 74.0L39 74.0L42 74.0L45 74.0L48 74.0L51 74.0L54 74.0L57 74.0L60 74.0L63 74.0L66 74.0L69 74.0L72 74.0L75 74.0L78 74.0L81 74.0L84 74.0L87 74.0L90 74.0L93 74.0L96 74.0L99 74.0L102 74.0L105 74.0L108 74.0L111 74.0L114 74.0L117 74.0L120 74.0L123 74.0L126 74.0L129 74.0L132 74.0L135 74.0L138 74.0L141 74.0L144 74.0L147 74.0L150 74.0L153 74.0L156 74.0L159 74.0L162 74.0L165 74.0L168 74.0L171 74.0L174 74.0L177 74.0L180 74.0L183 74.0L186 74.0L189 74.0L192 74.0L195 74.0L198 74.0L201 74.0L204 74.0L207 74.0L210 74.0L213 74.0L216 74.0L219 74.0L222 74.0L225 74.0L228 74.0L231 74.0L234 74.0L237 74.0L240 74.0L243 74.0L246 74.0L249 74.0L252 74.0L255 74.0L258 74.0L261 74.0L264 74.0L267 74.0L270 74.0L273 74.0L276 74.0L279 74.0L282 74.0L285 74.0L288 74.0L291 74.0L294 74.0L297 74.0L300 74.0L303 74.0L306 74.0L309 74.0L312 74.0L315 74.0L318 74.0L321 74.0L324 74.0L327 74.0L330 74.0L333 74.0L336 74.0L339 74.0L342 74.0L345 74.0L348 74.0L351 74.0L354 74.0L357 74.0L360 74.0L363 74.0L366 74.0L369 74.0L372 74.0L375 74.0L378 74.0L381 74.0L384 74.0L387 74.0L390 73.9L393 73.9L396 73.9L399 73.9L402 73.9L405 73.8L408 73.8L411 73.8L414 73.8L417 73.7L420 73.7L423 73.7L426 73.7L429 73.6L432 73.6L435 73.6L438 73.6L441 73.6L444 73.6L447 73.6L450 73.6L453 73.6L456 73.7L459 73.7L462 73.8L465 73.8L468 73.9L471 74.0L474 74.2L477 74.3L480 74.4L483 74.6L486 74.8L489 75.0L492 75.2L495 75.4L498 75.6L501 75.9L504 76.1L507 76.3L510 76.6L513 76.8L516 77.0L519 77.2L522 77.4L525 77.5L528 77.6L531 77.6L534 77.7L537 77.6L540 77.5L543 77.4L546 77.1L549 76.8L552 76.4L555 76.0L558 75.4L561 74.8L564 74.1L567 73.3L570 72.5L573 71.5L576 70.5L579 69.5L582 68.4L585 67.3L588 66.1L591 65.0L594 63.8L597 62.7L600 61.6L603 60.6L606 59.7L609 58.9L612 58.2L615 57.6L618 57.2L621 57.0L624 57.0L627 57.2L630 57.6L633 58.3L636 59.2L639 60.4L642 61.8L645 63.5L648 65.4L651 67.5L654 69.9L657 72.5L660 75.3L663 78.2L666 81.3L669 84.5L672 87.7L675 91.0L678 94.2L681 97.4L684 100.5L687 103.4L690 106.2L693 108.7L696 110.9L699 112.9L702 114.4L705 115.6L708 116.4L711 116.7L714 116.5L717 115.9L720 114.8L723 113.1L726 111.0L729 108.4L732 105.4L735 101.9L738 98.0L741 93.7L744 89.1L747 84.2L750 79.1L753 73.8L756 68.4L759 62.9L762 57.5L765 52.2L768 47.0L771 42.1L774 37.4L777 33.0L780 29.1L783 25.6L786 22.6L789 20.1L792 18.2L795 16.9L798 16.1L801 16.0L804 16.5L807 17.7L810 19.4L813 21.7L816 24.5L819 27.9L822 31.7L825 35.9L828 40.5L831 45.3L834 50.5L837 55.7L840 61.1L843 66.6L846 72.0L849 77.3L852 82.5L855 87.5L858 92.2L861 96.6L864 100.6L867 104.3L870 107.5L873 110.2L876 112.5L879 114.3L882 115.6"/><path class="ne" d="M946 69.9L984 36.5M946 69.9L984 61.5M946 69.9L984 86.5M946 69.9L984 111.5M984 36.5L1020 24.0M984 36.5L1020 49.0M984 36.5L1020 74.0M984 36.5L1020 99.0M984 36.5L1020 124.0M984 61.5L1020 24.0M984 61.5L1020 49.0M984 61.5L1020 74.0M984 61.5L1020 99.0M984 61.5L1020 124.0M984 86.5L1020 24.0M984 86.5L1020 49.0M984 86.5L1020 74.0M984 86.5L1020 99.0M984 86.5L1020 124.0M984 111.5L1020 24.0M984 111.5L1020 49.0M984 111.5L1020 74.0M984 111.5L1020 99.0M984 111.5L1020 124.0M1020 24.0L1056 36.5M1020 24.0L1056 61.5M1020 24.0L1056 86.5M1020 24.0L1056 111.5M1020 49.0L1056 36.5M1020 49.0L1056 61.5M1020 49.0L1056 86.5M1020 49.0L1056 111.5M1020 74.0L1056 36.5M1020 74.0L1056 61.5M1020 74.0L1056 86.5M1020 74.0L1056 111.5M1020 99.0L1056 36.5M1020 99.0L1056 61.5M1020 99.0L1056 86.5M1020 99.0L1056 111.5M1020 124.0L1056 36.5M1020 124.0L1056 61.5M1020 124.0L1056 86.5M1020 124.0L1056 111.5M1056 36.5L1090 61.5M1056 36.5L1090 86.5M1056 61.5L1090 61.5M1056 61.5L1090 86.5M1056 86.5L1090 61.5M1056 86.5L1090 86.5M1056 111.5L1090 61.5M1056 111.5L1090 86.5"/><path class="st1" d="M806 74V17.2"/><circle class="sa" cx="806" cy="17.2" r="3.7"/><path class="st1" d="M820 74V29.1"/><circle class="sa" cx="820" cy="29.1" r="3.7"/><path class="st1" d="M834 74V50.5"/><circle class="sa" cx="834" cy="50.5" r="3.7"/><path class="st1" d="M848 74V75.6"/><circle class="sa" cx="848" cy="75.6" r="3.7"/><path class="st1" d="M862 74V98.0"/><circle class="sa" cx="862" cy="98.0" r="3.7"/><path class="st1" d="M876 74V112.5"/><circle class="sa" cx="876" cy="112.5" r="3.7"/><path class="st1" d="M890 74V116.6"/><circle class="sa" cx="890" cy="116.6" r="3.7"/><path class="st1" d="M904 74V110.9"/><circle class="sa" cx="904" cy="110.9" r="3.7"/><path class="st1" d="M918 74V98.4"/><circle class="sa" cx="918" cy="98.4" r="3.7"/><path class="st1" d="M932 74V83.4"/><circle class="sa" cx="932" cy="83.4" r="3.7"/><path class="st1" d="M946 74V69.9"/><circle class="sa" cx="946" cy="69.9" r="3.7"/><circle class="no1" cx="984" cy="36.5" r="5.2"/><circle class="no1" cx="984" cy="61.5" r="5.2"/><circle class="no1" cx="984" cy="86.5" r="5.2"/><circle class="no1" cx="984" cy="111.5" r="5.2"/><circle class="no1" cx="1020" cy="24.0" r="5.2"/><circle class="no1" cx="1020" cy="49.0" r="5.2"/><circle class="no1" cx="1020" cy="74.0" r="5.2"/><circle class="no1" cx="1020" cy="99.0" r="5.2"/><circle class="no1" cx="1020" cy="124.0" r="5.2"/><circle class="no1" cx="1056" cy="36.5" r="5.2"/><circle class="no1" cx="1056" cy="61.5" r="5.2"/><circle class="no1" cx="1056" cy="86.5" r="5.2"/><circle class="no1" cx="1056" cy="111.5" r="5.2"/><circle class="no1" cx="1090" cy="61.5" r="5.2"/><circle class="no1" cx="1090" cy="86.5" r="5.2"/></svg></section>
+<div class="nh"><h2 class="nextup" id="nextup">Upcoming Seminar</h2><div class="top" id="which"></div></div>
+<article class="poster" id="poster" aria-live="polite"></article>
+<div class="under"><div class="acts" id="acts"></div></div>
+</div>
+<section class="band" id="about"><div class="container">
+<article class="abt"><div class="atop"><div class="seal"><img src="nihaai-seal-web.png" width="260" height="260" loading="lazy" alt="NIHAAI seal: an anvil with a wavelet above it, and the words New Ideas in Harmonic Analysis and AI, From Theorems to Intelligence, Est. 2027"></div><div class="mtx"><h2>About <em><span data-name>NIHAAI</span></em></h2><p class="say">Many of the ideas behind today’s signal processing and machine learning began as theorems. Frames, wavelets and sampling theory are still opening new questions, and new ways to understand how machines learn. <span data-name>NIHAAI</span> brings together the people who prove these theorems and the people who build with them. Whether you are starting your Ph.D. or have spent years in the field, come to listen, ask and share your own ideas.</p><p class="anv"><i>Nihaai</i> (<span lang="hi">निहाई</span>, said “ni-haa-ee”) is the Hindi word for an anvil, the block on which a blacksmith shapes hot iron.</p><p class="by">Organised by <a href="#committee">Dr. Navneet Redhu and Prof. Niraj Kumar Shukla</a></p></div></div>
+<div class="abody">
+<h3 class="sh">Objectives</h3>
+<ul class="goals"><li><span class="gi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></span><b>New results</b><p>Share new results in harmonic analysis, data science and artificial intelligence.</p></li><li><span class="gi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span><b>A common language</b><p>Give every talk an introduction that mathematicians and data scientists can both follow.</p></li><li><span class="gi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 2.500-6 7-6 0 4-2.500 6-7 6zM12 15c0-3-2-5-6-5 0 3.500 2 5 6 5z"/></svg></span><b>Room for young researchers</b><p>Give Ph.D. students and early-career researchers a place to speak beside senior researchers.</p></li><li><span class="gi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-.5 8 1.500C14 4.500 17 4 20 5v14c-3-1-6-.5-8 1.500C10 18.500 7 18 4 19zM12 6.500v14"/></svg></span><b>An open record</b><p>Keep an open record of the talks, numbered within each year so that they are easy to find and cite.</p></li><li><span class="gi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5zM19.500 9a4 4 0 0 1 0 6M7 14l1.500 6h2.500l-1-4.500"/></svg></span><b>News of conferences</b><p>Keep a list of related conferences, so that you hear about them in time. <a class="ml" href="#conferences">See the list</a></p></li></ul>
+<h3 class="sh">How it works</h3>
+<dl class="how"><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>When</dt><dd><b>Once a month</b>February to November, 7:00&nbsp;pm in&nbsp;India</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4"/></svg>Where</dt><dd><b>Online</b>The video link comes by email</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>Who</dt><dd><b>Anyone interested</b>From any country</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6zM14 5v14"/></svg>Cost</dt><dd><b>Free</b>Registration and all talks</dd></div><div><dt><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></svg>Recording</dt><dd><b>Only with consent</b>Published if the speaker agrees</dd></div></dl>
+<h3 class="sh">Research themes</h3>
+<div class="tcols"><div class="theme t1"><h4>Harmonic analysis</h4><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M2 12c2.5-9 5-9 7.5 0s5 9 7.5 0l1-3.5 2 .6-1 3.5c-3.1 11-8.4 11-11.5 0-1.7-6-2.3-6-3.6 0z"/></svg></span><p><b>Frames and wavelets</b><span>Redundant systems, Gabor, shearlet and cyclic frames</span></p></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg></span><p><b>Sampling and recovery</b><span>Dynamical sampling, phase retrieval and unlimited sensing</span></p></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2 2 7v2h20V7L12 2zM4 11v7h2.5v-7H4zm6.75 0v7h2.5v-7h-2.5zM17.5 11v7H20v-7h-2.5zM2 20v2h20v-2H2z"/></svg></span><p><b>Abstract harmonic analysis</b><span>Analysis on groups, local fields and finite fields</span></p></li></ul></div><div class="theme t2"><h4>Where the two meet</h4><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 7L6 16M12 7l6 9M8 18h8"/><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/></svg></span><p><b>Learning on graphs</b><span>Graph signal processing and graph neural networks</span></p></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v16h16"/><path d="M4 17c5 0 5-10 9-10s3 6 7 6"/></svg></span><p><b>Physics-informed learning</b><span>Neural operators, PDEs and learning from dynamics</span></p></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span><p><b>Quantum harmonic analysis</b><span>Quantum computing, quantum learning and operator-valued frames</span></p></li></ul></div><div class="theme t3"><h4>Artificial intelligence</h4><ul><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7l10 5M7 17l10-5"/><circle cx="5" cy="6" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg></span><p><b>Neural networks</b><span>Approximation power, stability and scattering networks</span></p></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><p><b>Transformers and attention</b><span>Frames, superposition and in-context learning</span></p></li><li><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></span><p><b>Generative models</b><span>Diffusion, score-based models and flow maps</span></p></li></ul></div></div>
+</div></article>
+</div></section>
+<section class="band tint" id="upcoming"><div class="container">
+<div class="intro"><h2>Upcoming<br><em>invited seminars</em></h2><p class="lede"><span data-name>NIHAAI</span> 2027 has ten invited seminars, one a month from February to November, at 7:00 pm in India. The times below are in your own time zone.</p></div>
+<div class="prog" id="list"></div>
+<div class="feat" id="early-career">
+<div class="intro"><h2>Upcoming<br><em>early-career talks</em></h2><p class="lede">Shorter talks by Ph.D. students, postdocs and other young researchers. Work in progress is welcome.</p></div>
+<div class="prog" id="featlist"></div>
+</div>
+<div class="grid"><article class="card wide" id="conferences">
+<h3 class="ct"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>Related conferences in 2027</h3><dl class="rows conf"><div><dt>5–9 April</dt><dd><a href="http://federico-riccardi.github.io/QHA27/" target="_blank" rel="noreferrer">Quantum Harmonic Analysis</a><span>Turin, Italy</span><ul class="dl"><li data-by="2027-02-15">Registration closes: <b>15 February, or earlier if 40 people register</b></li></ul></dd></div><div><dt>7–11 June</dt><dd><a href="http://camfa2027.karlin.mff.cuni.cz/index.html" target="_blank" rel="noreferrer">Classical and Modern Fourier Analysis</a><span>Prague, Czechia</span><ul class="dl"><li data-by="2027-04-30">Short talk and poster abstracts: <b>30 April</b></li><li data-by="2027-05-31">Registration closes: <b>31 May</b></li></ul></dd></div><div><dt>7–12 June</dt><dd><a href="http://people.disim.univaq.it/~antonio.cicone/2027/MaSAG27/MaSAG27_homepage.html" target="_blank" rel="noreferrer">MaSAG27</a><span>Lake Como, Italy</span><ul class="dl"><li>Applications are not open yet; no deadline announced</li></ul></dd></div><div><dt>26–30 July</dt><dd><a href="https://www.uu.nl/en/research/sampta27" target="_blank" rel="noreferrer">SampTA 2027: Sampling Theory and Applications</a><span>Utrecht, Netherlands</span><ul class="dl"><li data-by="2027-01-31">Papers: <b>31 January</b></li><li data-by="2027-04-30">Travel support: <b>30 April</b></li><li data-by="2027-05-19">Early registration: <b>19 May</b></li></ul></dd></div></dl><p class="cap">Meetings in related areas, run by other organisers. Deadlines last checked on 28 December 2026; please confirm them on each website.</p></article></div>
+</div></section>
+<section class="band" id="past"><div class="container">
+<div class="intro"><h2>Past <em>talks</em></h2><p class="lede">Recordings, slides and research papers from earlier talks. A recording is published only when the speaker agrees.</p></div>
+<div class="prog" id="pastlist"></div>
+</div></section>
+<section class="band tint" id="speakers"><div class="container">
+<div class="intro"><h2>Our <em>speakers</em></h2><p class="lede">Researchers from India and around the world who have spoken, or will speak, in the series.</p></div>
+<article class="spkcard"><ul class="faces" id="spk"></ul><div class="morebox"><button class="btn" type="button" id="spkmore" aria-expanded="false" aria-controls="spk">View more</button></div></article>
+</div></section>
+<section class="band" id="committee"><div class="container">
+<div class="intro"><h2>Organising <em>committee</em></h2><p class="lede">The organising committee invites the speakers, plans the programme and runs the seminars.</p></div>
+<div class="grid">
+<article class="card org"><img class="ini" src="committee-navneet-redhu.jpg" width="104" height="104" alt="Dr. Navneet Redhu" loading="lazy"><div><p class="role">Organiser</p><h3>Dr. Navneet Redhu</h3><p>Postdoctoral Fellow, School of Mathematical&nbsp;Sciences<br>NISER Bhubaneswar, India</p><a class="ml" href="https://navneetnavneetiiti.github.io/" target="_blank" rel="noreferrer">Web page</a></div></article>
+<article class="card org"><img class="ini" src="committee-niraj-shukla.jpg" width="104" height="104" alt="Prof. Niraj Kumar Shukla" loading="lazy"><div><p class="role">Organiser</p><h3>Prof. Niraj Kumar Shukla</h3><p>Professor, Department of Mathematics<br>IIT Indore, India</p><a class="ml" href="https://nirajshukla.profiles.iiti.ac.in/" target="_blank" rel="noreferrer">Web page</a></div></article>
+</div>
+</div></section>
+<section class="band tint" id="join"><div class="container">
+<div class="intro"><h2>Join <em>us</em></h2><p class="lede">Register to hear about every talk, or offer a talk yourself. Both are free and open to everyone.</p></div>
+<article class="joincard"><div class="subs">
+<div class="sub1" id="register"><h3>Register</h3><p>Register once for the whole series. You get one email before each talk, with the title, abstract and video link.</p><p class="ask1"><b>We ask for:</b> name, email address, designation, institution and country.</p><div class="go"><a class="btn" id="regbtn" target="_blank" rel="noreferrer">Open the registration form</a><p class="msg" id="regmsg" role="status"></p></div></div>
+<div class="sub2" id="propose"><h3>Propose a talk</h3><p>Offer a talk of your own, or suggest someone you would like to hear. Ph.D. students and postdocs are welcome, and work in progress is fine.</p><p class="ask1"><b>We ask for:</b> your name, email address and institution, with the title and a short abstract, or the name of the speaker you suggest.</p><div class="go"><a class="btn solid" id="propbtn" target="_blank" rel="noreferrer">Open the proposal form</a><p class="msg" id="propmsg" role="status"></p></div></div>
+</div>
+<div class="subs info"><div><h3>For speakers</h3><dl class="rows"><div><dt>Send us</dt><dd>Title, short abstract and your web page</dd></div><div><dt>Recording</dt><dd>Published only with your permission</dd></div><div><dt>Honorarium</dt><dd>None at present; the series is run by volunteers</dd></div></dl></div><div><h3>How an invited seminar runs</h3><dl class="rows"><div><dt>7:00 pm IST</dt><dd>Welcome and introduction</dd></div><div><dt>7:05 pm</dt><dd>Talk, 45 minutes</dd></div><div><dt>7:50 pm</dt><dd>Questions, 10 minutes</dd></div><div><dt>8:00 pm</dt><dd>Close</dd></div></dl></div></div>
+<p class="alt">Form not opening? Write to <a class="ml" href="mailto:nihaaiseminar@gmail.com">nihaaiseminar@gmail.com</a>. See also the <a class="ml" href="#privacy">privacy note</a>.</p>
+</article>
+</div></section>
+<section class="band" id="contact"><div class="container">
+<div class="intro"><h2>Contact <em>and FAQ</em></h2><p class="lede">For any question about the series, write to <a class="ml" href="mailto:nihaaiseminar@gmail.com">nihaaiseminar@gmail.com</a>.</p></div>
+<div class="prog faq"><details><summary>Does it cost anything?</summary><p>No. Registration and all talks are free.</p></details><details><summary>Who can join?</summary><p>Anyone interested, from any country: students, researchers, teachers and people in industry.</p></details><details><summary>How do I get the video link?</summary><p>Register once. The link is sent to you by email before each talk.</p></details><details><summary>What time is the talk in my country?</summary><p>The dates on this page are shown in your own time zone. “Add to calendar” also saves the talk at your local time.</p></details><details><summary>What if I miss a talk?</summary><p>If the speaker agrees, the recording and slides are added under <a class="ml" href="#past">Past talks</a>.</p></details><details><summary>Can I suggest a speaker?</summary><p>Yes. Choose “Suggest a speaker” in the <a class="ml" href="#propose">proposal form</a>.</p></details><details><summary>How do I leave the mailing list?</summary><p>Write to us and we will remove your details.</p></details></div>
+</div></section>
+</main>
+<footer><div class="container">
+<div class="fgrid"><div class="fbrand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.500" fill="#fbf8f1" stroke="#0f625d" stroke-width="5"/><path d="M22.00 29.603L22.50 29.549L23.00 29.496L23.50 29.446L24.00 29.400L24.50 29.362L25.00 29.334L25.50 29.319L26.00 29.321L26.50 29.343L27.00 29.390L27.50 29.465L28.00 29.571L28.50 29.712L29.00 29.890L29.50 30.107L30.00 30.365L30.50 30.664L31.00 31.004L31.50 31.381L32.00 31.793L32.50 32.235L33.00 32.700L33.50 33.181L34.00 33.667L34.50 34.148L35.00 34.612L35.50 35.046L36.00 35.436L36.50 35.768L37.00 36.027L37.50 36.200L38.00 36.275L38.50 36.239L39.00 36.083L39.50 35.799L40.00 35.382L40.50 34.830L41.00 34.145L41.50 33.331L42.00 32.395L42.50 31.350L43.00 30.210L43.50 28.994L44.00 27.721L44.50 26.416L45.00 25.104L45.50 23.809L46.00 22.560L46.50 21.383L47.00 20.302L47.50 19.343L48.00 18.526L48.50 17.870L49.00 17.390L49.50 17.098L50.00 17.000L50.50 17.098L51.00 17.390L51.50 17.870L52.00 18.526L52.50 19.343L53.00 20.302L53.50 21.383L54.00 22.560L54.50 23.809L55.00 25.104L55.50 26.416L56.00 27.721L56.50 28.994L57.00 30.210L57.50 31.350L58.00 32.395L58.50 33.331L59.00 34.145L59.50 34.830L60.00 35.382L60.50 35.799L61.00 36.083L61.50 36.239L62.00 36.275L62.50 36.200L63.00 36.027L63.50 35.768L64.00 35.436L64.50 35.046L65.00 34.612L65.50 34.148L66.00 33.667L66.50 33.181L67.00 32.700L67.50 32.235L68.00 31.793L68.50 31.381L69.00 31.004L69.50 30.664L70.00 30.365L70.50 30.107L71.00 29.890L71.50 29.712L72.00 29.571L72.50 29.465L73.00 29.390L73.50 29.343L74.00 29.321L74.50 29.319L75.00 29.334L75.50 29.362L76.00 29.400L76.50 29.446L77.00 29.496L77.50 29.549L78.00 29.603" fill="none" stroke="#b08a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(2.500 3) scale(.95)" d="M34 45H81V53C70 53 62 57 61 63C61 68 66 70 71 72V79H33V72C38 70 43 68 43 63C42 58 37 57 33 56.500C25 56 18 53 15 48H34Z" fill="#0f625d"/></svg><div><b data-name>NIHAAI</b><p data-full>New Ideas in Harmonic Analysis and AI</p><p class="ftag">From Theorems to Intelligence</p></div></div>
+<div role="group" aria-label="Seminars"><h3>Seminars</h3><a href="#upcoming">Invited seminars</a><a href="#early-career">Early-career talks</a><a href="#past">Past talks</a></div>
+<div role="group" aria-label="Join us"><h3>Join us</h3><a href="#register">Register</a><a href="#propose">Propose a talk</a><a href="#committee">Organising committee</a></div>
+<div><h3>Contact</h3><a href="mailto:nihaaiseminar@gmail.com">nihaaiseminar@gmail.com</a><a href="#top">Back to top ↑</a></div></div>
+<details class="fpriv" id="privacy"><summary>Privacy: how we use your details</summary><p>When you register, we ask for your name, email address, designation, institution and country. When you propose a talk, we ask for your name and email address, and either your institution, title and abstract or the name and institution of the speaker you suggest. We use these details only to send you information about the seminar series, to plan the talks and to understand who our audience is. We do not share them with anyone else. To see, correct or delete your details, write to <a class="ml" href="mailto:nihaaiseminar@gmail.com">nihaaiseminar@gmail.com</a>.</p></details>
+<p class="fend">An independent academic series, organised in India. Views are those of the speakers.</p></div></footer>
+<script>
+/* ---- CHANGE THE NAME AND THE TALKS HERE ----
+   (the letter-by-letter meaning is in the "What the name means" section) */
+const NAME = "NIHAAI";
+const REGISTER_FORM = ""; // paste the Google Form link between the quotes
+const PROPOSAL_FORM = ""; // the same for the Propose a talk form
+const LABEL = "Seminar"; // the word before each number: NIHAAI Seminar 1
+const ROMAN = ["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+const nameOf = t => `${t.featured ? "Early-Career Talk" : LABEL} ${ROMAN[t.no] || t.no}`;
+const labelOf = t => `${NAME} ${t.start.slice(0,4)} · ${nameOf(t)}`; // the year comes from the date; numbers start again at 1 each year
+const FULL = "New Ideas in Harmonic Analysis and AI";
+/* Status is worked out from the date: Upcoming, Live now (during the hour), then Completed.
+   After a seminar, add any of these to its line:  video:"https://..."  slides:"https://..."  paper:"https://..."
+   To postpone one, add:  status:"postponed"  */
+const TALKS = [ // start is in UTC: 13:30 UTC = 7:00 pm IST
+  // When a speaker is fixed, fill the line in:  title:"..."  speaker:"..."  place:"Institution, Country"  abstract:"..."  photo:"name.jpg"
+  // DEMO speaker: replace with the real Seminar 1 before the site goes online
+  {no:1, start:"2027-02-25T13:30:00Z", title:"An Overview of Gabor, Wavelet, and Shearlet Frames: Unification and Applications", speaker:"Dr. Navneet Redhu", place:"School of Mathematical Sciences, NISER Bhubaneswar, India", photo:"demo-speaker.jpg", bio:"Works on frame theory, wavelets and harmonic analysis.", web:"https://navneetnavneetiiti.github.io/",
+   abstract:"In this talk, we present an overview of several important classes of structured frames, including Gabor systems, wavelet systems, and shearlet systems, which play a central role in modern harmonic analysis and signal processing. We begin with a brief introduction to frame theory and motivate the need for structured systems in applications. We then discuss the construction and key properties of these systems, highlighting their similarities and differences. In particular, we explore the relationships between them, emphasizing how certain systems can be viewed as special cases or generalizations of others within a unified framework of structured frames. Finally, we illustrate their relevance through applications in areas such as time–frequency analysis, image representation, and data processing. This talk aims to provide a coherent perspective on these systems, bridging theory and applications while clarifying their hierarchical connections."},
+  {no:2, start:"2027-03-25T13:30:00Z"},
+  {no:3, start:"2027-04-29T13:30:00Z"},
+  {no:4, start:"2027-05-27T13:30:00Z"},
+  {no:5, start:"2027-06-24T13:30:00Z"},
+  {no:6, start:"2027-07-22T13:30:00Z"},
+  {no:7, start:"2027-08-26T13:30:00Z"},
+  {no:8, start:"2027-09-30T13:30:00Z"},
+  {no:9, start:"2027-10-21T13:30:00Z"},
+  {no:10, start:"2027-11-18T13:30:00Z"}
+];
+/* Early-career talks by Ph.D. students, postdocs and others. Fill a line in the same way as above; add start:"..." once the date is fixed. */
+const FEATURED = [ {no:1}, {no:2}, {no:3}, {no:4} ];
+/* -------------------------------------------- */
+document.title = NAME + " Seminar Series: " + FULL;
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = NAME);
+document.querySelectorAll("[data-full]").forEach(e => e.textContent = FULL);
+const day = d => d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const clock = d => d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZoneName:"short"});
+const part = (t,o) => new Date(t.start).toLocaleDateString("en-GB",o);
+const dateBox = t => `<div class="date ${["c4","c2","c1","c3"][(t.no-1)%4]}"><b>${part(t,{day:"numeric"})}</b><span>${part(t,{month:"long"})}<br>${part(t,{weekday:"long"})}</span></div>`;
+/* Add ?preview=completed to the address to see the page as it would look on 1 April 2027 */
+const PREVIEW = new URLSearchParams(location.search).get("preview") === "completed";
+const now = PREVIEW ? +new Date("2027-04-01T00:00:00Z") : Date.now();
+if (PREVIEW) Object.assign(TALKS[0], {video:"#past", slides:"#past", paper:"#past"});
+const STATUS = {upcoming:"Upcoming", live:"Live now", completed:"Completed", postponed:"Postponed"};
+const statusOf = t => { if (t.status) return t.status; if (!t.start) return "tba"; const a = +new Date(t.start); return now < a ? "upcoming" : now < a+36e5 ? "live" : "completed"; };
+const byDate = (a,b) => new Date(a.start || "2999") - new Date(b.start || "2999");
+const all = [...TALKS, ...FEATURED.map(t => ({...t, featured:true}))].map((t,i) => ({...t, i, st:statusOf(t)}));
+const done = all.filter(t => t.st === "completed").sort(byDate).reverse(); // newest first
+const notYet = all.filter(t => t.st !== "completed").sort((a,b) => (a.st === "postponed") - (b.st === "postponed") || byDate(a,b));
+const coming = notYet.filter(t => !t.featured), featured = notYet.filter(t => t.featured);
+const nt = coming.find(t => t.st !== "postponed");
+/* Poster at the top: the next seminar, or the one named in the address, e.g. ?talk=2027-1 */
+const keyOf = t => t.start ? t.start.slice(0,4)+"-"+(t.featured ? "e" : "")+t.no : "";
+const person = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" opacity=".45"><circle cx="50" cy="38" r="19"/><path d="M10 100a40 40 0 0 1 80 0Z"/></g></svg>`;
+let shown;
+const toPoster = () => innerWidth > 700 ? scrollTo({top:0, behavior:"instant"}) : document.getElementById("nextup").scrollIntoView({behavior:"instant"}); // on a laptop both cards fit on one screen
+const flag = `<svg class="flag" viewBox="0 0 90 60" role="img" aria-label="Flag of India"><path fill="#fff" d="M0 0h90v60H0z"/><path fill="#f93" d="M0 0h90v20H0z"/><path fill="#138808" d="M0 40h90v20H0z"/><g stroke="#000080" fill="none"><circle cx="45" cy="30" r="8.4" stroke-width="1.4"/>${Array.from({length:12},(_,i)=>`<path stroke-width=".6" d="M36.6 30h16.8" transform="rotate(${i*15} 45 30)"/>`).join("")}</g><circle cx="45" cy="30" r="1.7" fill="#000080"/></svg>`;
+function poster(t){
+  shown = t; const box = document.getElementById("poster"), acts = document.getElementById("acts");
+  if (!t){ box.innerHTML = `<div class="tk"><h2>The next seminar will be announced soon</h2></div>`; acts.innerHTML = `<a class="btn solid" href="#register">Register free</a>`; return; }
+  document.getElementById("nextup").textContent = t.st === "live" ? "Live Now" : t.st === "completed" ? t.featured ? "Past Early-Career Talk" : "Past Seminar" : t.featured ? "Upcoming Early-Career Talk" : "Upcoming Seminar";
+  const d = new Date(t.start), pic = t.photo ? `<img class="pp" src="${t.photo}" alt="${t.speaker}">` : t.speaker ? `<div class="pp">${person}</div>` : `<div class="pp pd"><div><b>${part(t,{day:"numeric"})}</b>${part(t,{month:"long"})}<br>${part(t,{year:"numeric"})}</div></div>`;
+  const off = t.st === "postponed";
+  document.getElementById("which").innerHTML = `${off ? `<span class="st postponed">${STATUS.postponed}</span>` : ""}<span class="lab1">${labelOf(t)}</span>`;
+  box.innerHTML = `<div class="sp">${pic}<div class="pw">${t.speaker ? `<b>${t.speaker}</b><span>${t.place}</span>` : `<b>Speaker to be announced</b>`}</div></div>
+    <div class="tk"><h2>${(t.title || "Title to be announced").replace(/: (.+)$/, ": <span>$1</span>")}</h2>
+    <div class="pa">${t.abstract ? `<p>${t.abstract}</p><button hidden>Read full abstract</button>` : `<p>The title and abstract will appear here once the speaker is confirmed.</p>`}</div>
+    <div class="pf"><b>${off ? "Date to be announced" : day(d)}</b>${off ? "" : `<span>${part(t,{weekday:"long"})}, ${clock(d)}</span>`}<span class="from">${flag}Hosted online from India, free for all</span></div></div>`;
+  const pa = box.querySelector(".pa"), more = pa.querySelector("button"), text = pa.querySelector("p");
+  if (more){ more.hidden = text.scrollHeight <= text.clientHeight+2; more.onclick = () => { const full = pa.classList.toggle("full"); more.textContent = full ? "Show less" : "Read full abstract"; }; }
+  acts.innerHTML = (t.st === "completed" ? foot(t) : `<a class="btn solid" href="#register">Register free</a>${t.st === "upcoming" ? `<button class="btn" data-ics="${t.i}">Add to calendar</button>` : ""}`)+(t.speaker ? `<button class="btn" id="copy">Copy link to this talk</button>` : "");
+}
+const wanted = new URLSearchParams(location.search).get("talk");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-poster]");
+  if (b){ const t = all[+b.dataset.poster]; poster(t); const u = new URL(location.href); u.searchParams.set("talk", keyOf(t)); u.hash = ""; try { history.replaceState(null,"",u); } catch (x) {} toPoster(); }
+  if (e.target.id === "copy"){ const u = new URL(location.href); u.searchParams.set("talk", keyOf(shown)); u.hash = "";
+    try { await navigator.clipboard.writeText(u.href); e.target.textContent = "Link copied"; } catch (x) { e.target.textContent = "Copy it from the address bar"; try { history.replaceState(null,"",u); } catch (y) {} } }
+});
+function foot(t){
+  if (t.st === "upcoming") return `<button class="btn" data-ics="${t.i}">Add to calendar</button>`;
+  if (t.st === "live") return `<p class="mut">The video link is in your registration email.</p>`;
+  if (t.st === "postponed") return `<p class="mut">A new date will be announced.</p>`;
+  const l = [["video","Watch recording"],["slides","Slides"],["paper","Paper"]].filter(([k]) => t[k]).map(([k,n]) => `<a class="btn" href="${t[k]}">${n}</a>`).join("");
+  return l ? `<div class="links">${l}</div>` : `<p class="mut">The recording will be added soon.</p>`;
+}
+/* One line of the list. The title opens the full talk card at the top of the page. */
+const calIcon = `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5M12 13v5M9.5 15.500h5"/></svg>`;
+function line(t){
+  const d = new Date(t.start), off = t.st === "postponed", tba = t.st === "tba", name = nameOf(t);
+  return `<li class="ln${t === nt ? " next" : ""}"><span class="num">${name}</span><time${tba ? "" : ` datetime="${t.start}"`}>${tba ? `<span class="soon">Date to be fixed</span>` : off ? "<b>New date soon</b>" : `<b>${part(t,{day:"numeric",month:"long"})}</b><small>${part(t,{weekday:"short"})}, ${clock(d)}</small>`}</time><div class="tt">${t.speaker ? `${tba ? `<b class="ttl">${t.title || "Title to be announced"}</b>` : `<button type="button" data-poster="${t.i}">${t.title || "Title to be announced"}</button>`}<p><b>${t.speaker}</b>, ${t.place}</p>` : `<span class="soon">${t.title || "Speaker and title to be announced"}</span>`}</div><div class="act">${tba ? "" : t.st === "live" || off ? `<span class="st ${t.st}">${STATUS[t.st]}</span>` : t.st === "upcoming" ? `<button type="button" class="cal" data-ics="${t.i}" title="Add to calendar" aria-label="Add ${name} to calendar">${calIcon}</button>` : foot(t)}</div></li>`;
+}
+const list = l => `<ol class="lines">${l.map(line).join("")}</ol>`;
+const cta = () => `<div class="row ask"><div class="what"><h3>Would you like to give an early-career talk?</h3><p>Ph.D. students and postdocs are especially welcome.</p></div><div class="btns"><a class="btn solid" href="#propose">Propose a talk</a></div></div>`;
+const put = (id,html) => document.getElementById(id).innerHTML = html;
+put("list", coming.length ? list(coming) : `<p class="none">New invited seminars will be announced soon.</p>`);
+put("featlist", (featured.length ? list(featured) : `<p class="none">New early-career talks will be announced soon.</p>`) + cta());
+put("pastlist", done.length ? list(done) : `<p class="none">The first seminar is still to come. Its recording and slides will appear here afterwards.</p>`);
+/* Speakers: taken from TALKS. Optional extras on a talk line:  bio:"One sentence."  web:"https://..." */
+/* true: grey sample faces fill the empty places. Set to false before launch, then only confirmed speakers are shown. */
+const DEMO_SPEAKERS = true, FIRST = 6;
+const hair = ['<path d="M29 38c-2-19 9-27 21-27s23 8 21 27c-3-9-8-13-21-13s-18 4-21 13Z"/>','<path d="M27 62c-5-32 4-51 23-51s28 19 23 51h-9V36c-8 0-16-3-20-8-2 5-5 8-8 9v25Z"/>','<path d="M30 34c0-15 9-22 21-22 11 0 20 8 19 22-6-8-13-10-20-10s-15 2-20 10Z"/>'];
+const sample = k => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 100c2-24 18-33 38-33s36 9 38 33Z" fill="currentColor" opacity=".55"/><path d="M42 54h16v14a8 8 0 0 1-16 0Z" fill="currentColor" opacity=".3"/><ellipse cx="50" cy="40" rx="18" ry="22" fill="currentColor" opacity=".3"/><g fill="currentColor" opacity=".85">${hair[k%3]}</g></svg>`;
+const faces = all.filter(t => t.speaker || (DEMO_SPEAKERS && !t.featured)).sort(byDate);
+put("spk", faces.map((t,k) => { const c = ["c4","c2","c1"][k%3], h = k >= FIRST ? " hidden" : "";
+  return t.speaker ? `<li class="${c}"${h}><button type="button" class="face" data-poster="${t.i}" title="See the talk">${t.photo ? `<img src="${t.photo}" alt="">` : sample(k)}</button><h3>${t.speaker}</h3><p>${t.place}</p></li>`
+    : `<li class="${c}"${h}><span class="face">${sample(k)}</span><h3>Speaker’s name</h3><p>Institution, Country</p></li>`; }).join("") || `<li class="none">Speakers will be announced soon.</li>`);
+const moreBtn = document.getElementById("spkmore"); moreBtn.hidden = faces.length <= FIRST;
+moreBtn.onclick = () => { const open = moreBtn.getAttribute("aria-expanded") !== "true"; [...document.getElementById("spk").children].forEach((l,k) => { l.hidden = !open && k >= FIRST; }); moreBtn.setAttribute("aria-expanded", open); moreBtn.textContent = open ? "View less" : "View more"; if (!open) document.getElementById("speakers").scrollIntoView(); };
+poster(all.find(t => keyOf(t) === wanted) || nt);
+if (nt || done[0]) document.getElementById("year").textContent = (nt || done[0]).start.slice(0,4);
+/* A shared link opens with the poster in view, ready for a screenshot */
+const openPrivacy = () => { if (location.hash === "#privacy") document.getElementById("privacy").open = true; };
+addEventListener("hashchange", openPrivacy); openPrivacy();
+document.querySelectorAll('a[href="#privacy"]').forEach(a => a.addEventListener("click", () => { document.getElementById("privacy").open = true; }));
+if (wanted && !location.hash) addEventListener("load", () => document.fonts.ready.then(toPoster));
+function icsText(t){
+  const f = d => d.toISOString().replace(/[-:]|\.\d{3}/g,""), s = new Date(t.start);
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//"+NAME+"//EN","BEGIN:VEVENT","UID:"+NAME+"-"+keyOf(t)+"-"+f(s),"DTSTAMP:"+f(new Date()),
+    "DTSTART:"+f(s),"DTEND:"+f(new Date(+s+36e5)),"SUMMARY:"+(labelOf(t)+(t.title ? ": "+t.title : "")).replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-ics]"); if (!b) return;
+  const t = all[+b.dataset.ics], a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([icsText(t)],{type:"text/calendar"})); a.download = NAME+"-"+t.start.slice(0,4)+(t.featured ? "-Early-Career-" : "-Seminar-")+t.no+".ics"; a.click(); });
+/* Form buttons: each opens its Google Form once the link is filled in above */
+[["regbtn","regmsg",REGISTER_FORM,"The registration form will open soon."],["propbtn","propmsg",PROPOSAL_FORM,"The proposal form will open soon."]].forEach(([id,msg,url,soon]) => {
+  const b = document.getElementById(id);
+  if (url) { b.href = url; return; }
+  b.href = "#"+b.closest("section").id; b.removeAttribute("target");
+  b.addEventListener("click", e => { e.preventDefault(); document.getElementById(msg).textContent = soon; }); });
+/* Dropdowns in the menu: Seminars, and the three lines */
+document.querySelectorAll(".drop").forEach(drop => { const btn = drop.querySelector("button");
+  const set = on => { drop.classList.toggle("open", on); btn.setAttribute("aria-expanded", String(on)); };
+  btn.addEventListener("click", () => set(!drop.classList.contains("open")));
+  document.addEventListener("click", e => { if (!btn.contains(e.target)) set(false); });
+  drop.addEventListener("focusout", e => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drop.classList.contains("open")) { set(false); btn.focus(); } }); });
+/* Menu button on small screens */
+const menu = document.querySelector(".menu"), nav = document.getElementById("nav");
+const setMenu = on => { nav.classList.toggle("open", on); menu.setAttribute("aria-expanded", String(on)); };
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+
+const root = document.documentElement, toggle = document.querySelector(".theme-toggle");
+function syncToggle(){ const dark = root.dataset.theme === "dark"; toggle.setAttribute("aria-pressed", String(dark)); toggle.title = dark ? "Switch to day mode" : "Switch to night mode"; }
+toggle.addEventListener("click", () => { const next = root.dataset.theme === "dark" ? "light" : "dark"; root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {} syncToggle(); });
+syncToggle();
+
+/* Conference deadlines: cross out the ones that have passed */
+document.querySelectorAll(".dl [data-by]").forEach(l => { if (new Date(l.dataset.by+"T23:59:59") < new Date()) { l.classList.add("gone"); l.append(" (passed)"); } });
+</script>
+</body>
+</html>
