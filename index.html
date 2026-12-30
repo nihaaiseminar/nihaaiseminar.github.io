@@ -565,6 +565,11 @@ if (nt || done[0]) document.getElementById("year").textContent = (nt || done[0])
 /* A shared link opens with the poster in view, ready for a screenshot */
 const openPrivacy = () => { if (location.hash === "#privacy") document.getElementById("privacy").open = true; };
 addEventListener("hashchange", openPrivacy); openPrivacy();
+/* A link such as nihaai.org/#register (the QR code on the posters) must land on its section even on a first visit,
+   when the fonts and pictures arrive late and move the page. Stops as soon as the visitor scrolls or taps. */
+if (location.hash.length > 1) { let moved = false; ["wheel","touchstart","keydown","pointerdown"].forEach(e => addEventListener(e, () => { moved = true; }, {once:true, passive:true}));
+  const land = () => { const el = document.getElementById(location.hash.slice(1)); if (el && !moved) el.scrollIntoView({behavior:"instant"}); };
+  addEventListener("load", () => { land(); document.fonts.ready.then(land); setTimeout(land, 600); }); }
 document.querySelectorAll('a[href="#privacy"]').forEach(a => a.addEventListener("click", () => { document.getElementById("privacy").open = true; }));
 if (wanted && !location.hash) addEventListener("load", () => document.fonts.ready.then(toPoster));
 function icsText(t){
