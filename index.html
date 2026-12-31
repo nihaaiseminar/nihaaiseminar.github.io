@@ -379,6 +379,13 @@ footer .fend{border-top:1px solid rgba(255,255,255,.16);margin:0;padding-top:16p
  .how div:nth-child(n){grid-column:auto;display:grid;grid-template-columns:112px 1fr;padding:13px 16px}.how dt{align-self:start}.how dd{margin:0}}
 .logo{flex:none;width:50px;height:50px}
 @media(max-width:640px){.logo{width:44px;height:44px}}
+/* Heading above the seminar card: orange pill as on the announcement poster; plain teal once the talk is over */
+.nh .nextup{display:inline-flex;align-items:center;gap:11px;padding:7px 22px 7px 17px;border:2px solid #fbd5b0;border-radius:99px;background:#fff3e6;color:#b8460f;font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.nh .nextup:before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.nh .lab1{display:inline-block;padding:5px 17px;border:1.5px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:99px;font-weight:600}
+[data-theme=dark] .nh .nextup{background:rgba(246,169,111,.13);border-color:rgba(246,169,111,.38);color:#f6a96f}
+.nh .nextup[data-st=completed]{background:none;border-color:var(--line);color:var(--accent)}
+@media(max-width:640px){.nh .nextup{font-size:1.08rem;padding:5px 16px 5px 13px;gap:8px}.nh .lab1{font-size:.86rem;padding:3px 12px}}
 </style>
 </head>
 <body>
@@ -511,6 +518,7 @@ const flag = `<svg class="flag" viewBox="0 0 90 60" role="img" aria-label="Flag 
 function poster(t){
   shown = t; const box = document.getElementById("poster"), acts = document.getElementById("acts");
   if (!t){ box.innerHTML = `<div class="tk"><h2>The next seminar will be announced soon</h2></div>`; acts.innerHTML = `<a class="btn solid" href="#register">Register free</a>`; return; }
+  document.getElementById("nextup").dataset.st = t.st;
   document.getElementById("nextup").textContent = t.st === "live" ? "Live Now" : t.st === "completed" ? t.featured ? "Past Early-Career Talk" : "Past Seminar" : t.featured ? "Upcoming Early-Career Talk" : "Upcoming Seminar";
   const d = new Date(t.start), pic = t.photo ? `<img class="pp" src="${t.photo}" alt="${t.speaker}">` : t.speaker ? `<div class="pp">${person}</div>` : `<div class="pp pd"><div><b>${part(t,{day:"numeric"})}</b>${part(t,{month:"long"})}<br>${part(t,{year:"numeric"})}</div></div>`;
   const off = t.st === "postponed";
